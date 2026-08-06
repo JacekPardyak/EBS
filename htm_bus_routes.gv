@@ -1,0 +1,78 @@
+digraph {
+  layout = neato
+  node [shape = circle, style = filled, fillcolor = lightgray, color = gray, height=0.1, label = "", fontsize = 40, fontname = "Arial"]
+  edge [color = gray, fontsize = 30, fontname = "Arial", dir = none, penwidth=10]
+  
+  5 [pos="24,39!" , label = "" ]
+8 [pos="32,32!" , label = "" ]
+9 [pos="39,23!" , label = "" ]
+33 [pos="47,91!" , label = "" ]
+34 [pos="46,92!" , label = "" ]
+35 [pos="50,97!" , label = "SNO" ]
+36 [pos="29,1!" , label = "VRR" ]
+39 [pos="30,16!" , label = "" ]
+49 [pos="37,7!" , label = "" ]
+50 [pos="36,27!" , label = "" ]
+51 [pos="27,27!" , label = "" ]
+52 [pos="20,35!" , label = "" ]
+53 [pos="40,48!" , label = "" ]
+54 [pos="41,54!" , label = "" ]
+55 [pos="43,60!" , label = "" ]
+56 [pos="42,64!" , label = "" ]
+57 [pos="43,65!" , label = "" ]
+58 [pos="41,70!" , label = "" ]
+59 [pos="45,77!" , label = "" ]
+60 [pos="44,78!" , label = "" ]
+61 [pos="48,82!" , label = "" ]
+62 [pos="48,83!" , label = "" ]
+63 [pos="51,87!" , label = "" ]
+  
+  8 -> 50 [label = "Leyweg 
+[21,23,26]" ]
+50 -> 9 [label = "Leyweg 
+[21,23]" ]
+33 -> 34 [label = "Badhuisweg
+  Kurhausweg 
+[21,23]" ]
+34 -> 35 [label = "Gevers Deynootweg 
+[21,23]" ]
+39 -> 9 [label = "Hengelolaan 
+[21,25]" ]
+36 -> 49 [label = "Erasmusweg 
+[21]" ]
+49 -> 39 [label = "Vrederustlaan 
+[21]" ]
+8 -> 51 [label = "Escamplaan 
+[21]" ]
+51 -> 52 [label = "Houtwijklaan
+  Groen van Prinstererlaan 
+[21]" ]
+52 -> 5 [label = "Albardastraat 
+[21]" ]
+5 -> 53 [label = "Appelstraat
+  Mient
+  Weimarstraat 
+[21]" ]
+53 -> 54 [label = "xxx 
+[21]" ]
+54 -> 55 [label = "yyy 
+[21]" ]
+55 -> 56 [label = "zzz 
+[21]" ]
+56 -> 57 [label = "qqq 
+[21]" ]
+57 -> 58 [label = "www 
+[21]" ]
+58 -> 59 [label = "ddd 
+[21]" ]
+59 -> 60 [label = "ttt 
+[21]" ]
+60 -> 61 [label = "iii 
+[21]" ]
+61 -> 62 [label = "ppp 
+[21]" ]
+62 -> 63 [label = "kkk 
+[21]" ]
+63 -> 33 [label = "Badhuisweg 
+[21]" ]
+}

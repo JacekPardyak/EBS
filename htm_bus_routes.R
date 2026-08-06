@@ -1,0 +1,289 @@
+library(tidyverse)
+library(sf)
+library(leaflet)
+library(DiagrammeR)
+library(DiagrammeRsvg)
+
+
+#// 20
+#// 28
+#// 29
+#// Buslijn 21, VRR - Vrederust, SNO - Scheveningen Noord
+
+#// Buslijn 22, RSC - Rijswijk De Schilp, DUD - Den Haag Duindorp
+
+#// Buslijn 23, KDU - Den Haag Kijkduin, SNO - Scheveningen Noord
+
+#// Buslijn 25, VRR - Vrederust, GMA - Grote Markt
+
+
+nodes <- tribble(
+  ~lat, ~lon, ~label, ~extras, 
+  # buslijn 23
+  52.06645284743616, 4.218143740522172, "KDU", NA,
+  52.068861569855976, 4.222277959259188, NA, NA,
+  52.06131791465108, 4.226484140564559, NA, NA,
+  52.06748851514987, 4.246567473266859, NA, NA,
+  52.06460532466256, 4.252909759811674, NA, NA,
+  52.06274471189544, 4.259675153541983, NA, NA,
+  52.06192044471389, 4.26157902068823, NA, NA,
+  52.05863753456012, 4.264437312250868, NA, NA,
+  52.05018691697299, 4.274108519490129, NA, NA,
+  52.05144852107177, 4.2768423710876435, NA, NA,
+  52.05255617405486, 4.278866473441438, NA, NA,
+  52.03715661213703, 4.301576772963956, NA, NA,
+  52.039506818642565, 4.314655395454949, NA, NA,
+  52.035396158591986, 4.318614535427504, NA, NA,
+  52.03751302613852, 4.322238578843925, "RST", NA,
+  52.03992212344465, 4.325472515150396, NA, NA,
+  52.042419995943746, 4.320902412613791, NA, NA,
+  52.05546588792632, 4.3390746551630315, NA, NA,
+  52.05683901772906, 4.33787501605611, NA, NA,
+  52.06738400961281, 4.358190368318563, "VST", NA,
+  52.07034016111739, 4.36546653185685, NA, NA,
+  52.07377041345365, 4.36052093564037, NA, NA,
+  52.07555943142908, 4.3623213501164, NA, NA,
+  52.07849144614288, 4.3586916904963395, NA, NA,
+  52.07687382778711, 4.35506364623967, NA, NA,
+  52.079071209292565, 4.345451410159258, NA, NA,
+  52.086239408286595, 4.33713835663515, NA, NA,
+  52.09526621109601, 4.327448960517839, NA, NA,
+  52.104041108576034, 4.317285170706608, NA, NA,
+  52.11181940695462, 4.300347716308498, NA, NA,
+  52.11048299609636, 4.290419846986008, NA, NA,
+  52.112268119242096, 4.287893426079244, NA, NA,
+  52.1115992283323, 4.2846436502835346, NA, NA,
+  52.11251592329618, 4.283022860477695, NA, NA,
+  52.116631101401175, 4.288497071318602, "SNO", NA,
+  # buslijn 25
+  52.03182213237109, 4.262896683922074, "VRR", NA,
+  52.03003375403822, 4.258975104663794, NA, NA,
+  52.03792032534333, 4.250946421166738, NA, NA,
+  52.04373122442896, 4.2611552252826765, NA, NA,
+  52.05490154119147, 4.273289537088283, NA, NA,
+  52.056089571189176, 4.275633669695759, NA, NA,
+  52.05699398008982, 4.274764950381664, NA, NA,
+  52.06139803198149, 4.28300958751435, NA, NA,
+  52.06366986747581, 4.289565553549828, NA, NA,
+  52.067007057164155, 4.297571463568092, NA, NA,
+  52.07046820526075, 4.300712907961012, NA, NA,
+  52.07234322781494, 4.299901044034853, NA, NA,
+  52.074894957467244, 4.307454790311113, "GMA", NA,
+  # buslijn 21
+  52.03619059722475, 4.2719024032767505, NA, NA,
+  52.05351903684582, 4.270604693572426, NA, NA,
+  52.054049176683066, 4.2568690962807425, NA, NA,
+  52.06105554442666, 4.246569948194685, NA, NA,
+  52.072471080500144, 4.275443815624398, NA, NA,
+  52.07870361339763, 4.277148632984741, NA, NA,
+  52.08389217225, 4.279595603959568, NA, NA,
+  52.08771745971429, 4.277811119439451, NA, NA,
+  52.08855186337468, 4.279844283404565, NA, NA,
+  52.092780511398814, 4.275870356322299, NA, NA,
+  52.099377724555644, 4.2820764218316, NA, NA,
+  52.099951992362875, 4.2812814103882, NA, NA,
+  52.103175941859696, 4.2865069317474935, NA, NA,
+  52.10424959901327, 4.286069380636292, NA, NA,
+  52.10837087743532, 4.290323960751022, NA, NA,
+  # buslijn 22
+  52.038997120036115, 4.300038270590188, "RSC", NA,
+) %>%
+  mutate(id = row_number())
+
+edges <- tribble(
+  ~from, ~to, ~lines, ~label, ~extras,
+  1, 2, "23", "Hoek van Hollandlaan
+  Deltaplein", NA,
+  2, 3, "23", "Kijkduinsestraat", NA,
+  3, 4, "23", "Laan van Meerdervoort
+  De Sav. Lohmanplein", NA,
+  4, 5, "23", "Thorbeckelaann", NA,
+  5, 6, "23", "Thorbeckelaann", NA,
+  6, 7, "23", "Volendamlaan", NA,
+  7, 8, "23", "Leyweg", NA,
+  8, 50, "21,23,26", "Leyweg", NA,
+  50, 9, "21,23", "Leyweg", NA,
+  
+  9, 10, "23,25", "Hengelolaan", NA,
+  10, 11, "23", "Hengelolaan", NA,
+  11, 64, "23", "Loevesteinlaan
+  Schaapweg", NA,
+  64, 12, "22,23", "Schaapweg", NA,
+  12, 13, "23", "Generaal Spoorlaan", NA,
+  13, 14, "23", "Steenvoordelaan", NA,
+  14, 15, "23", "Sir Winston Churchilllaan
+  Generaal Eisenhowerplein", NA,
+  15, 16, "23", "Sir Winston Churchilllaan", NA,
+  16, 17, "23", "Huis te Landelaan", NA,
+  17, 18, "23", "Generaal Spoorlaan
+  Hendrik Ravesteijnplein
+  Lindelaan", NA,
+  18, 19, "23", "Haagweg", NA,
+  19, 20, "23", "Geestbrugweg
+  Pr. Mariannelaan", NA,
+  20, 21, "23", "Parkweg", NA,
+  21, 22, "23", "Rozenboomlaan", NA,
+  22, 23, "23", "Prins Bernhardlaan", NA,
+  23, 24, "23", "Spinozalaan", NA,
+  24, 25, "23", "Monseigneur van Steelaan", NA,
+  25, 26, "23", "Kon. Julianalaan", NA,
+  26, 27, "23", "Laan van Nieuw Oost-Indië", NA,
+  27, 28, "23", "Laan van Nieuw Oost-Indië
+  Willem Witsenplein
+  Van Alkemadelaan", NA,
+  28, 29, "23", "Van Alkemadelaan", NA,
+  29, 30, "23", "Van Alkemadelaan", NA,
+  30, 31, "23", "Stevinstraat", NA,
+  31, 32, "23", "Gentsestraat", NA,
+  32, 33, "23", "Harstenhoekweg", NA,
+  33, 34, "21,23", "Badhuisweg
+  Kurhausweg", NA,
+  34, 35, "21,23", "Gevers Deynootweg
+  Zwarte Pad", NA,
+  
+  36, 37, "25", "Erasmusweg", NA,
+  37, 38, "25", "Lozerlaan", NA,
+  38, 39, "25", "Hengelolaan", NA,
+  39,  9, "21,25", "Hengelolaan", NA,
+  10, 40, "25", "Maartensdijklaan", NA,
+  40, 41, "25", "Meppelweg
+  Almeloplein", NA,
+  41, 42, "25", "Loevesteinlaan", NA,
+  42, 43, "25", "Vreeswijkstraat
+  Soestdijksekade", NA,
+  43, 44, "25", "Soestdijkseplein
+  Schaarsbergenstraat
+  Terletstraat", NA,
+  44, 45, "25", "Kempstraat
+  Hobbemaplein", NA,
+  45, 46, "25", "Ruijsdaelstraat
+  Vaillantplein", NA,
+  46, 47, "25", "Buitenom", NA,
+  47, 48, "25", "Prinsegracht", NA,
+  
+  
+  36, 49, "21", "Erasmusweg", NA,
+  49, 39, "21", "Vrederustlaan", NA,
+   8, 51, "21", "Escamplaan", NA,
+  51, 52, "21", "Houtwijklaan
+  Groen van Prinstererlaan", NA,
+  52, 5, "21", "Albardastraat", NA,
+   5, 53, "21", "Appelstraat
+  Mient
+  Weimarstraat", NA,
+  53, 54, "21", "Valkenboslaan", NA,
+  54, 55, "21", "Beeklaan
+  Groot Hertoginnelaan", NA,
+  55, 56, "21", "Valeriusstraat
+  Aert van der Goesstraat", NA,
+  56, 57, "21", "Cornelis de Wittlaan", NA,
+  57, 58, "21", "Stadhouderslaan
+  Statenplein", NA,
+  58, 59, "21", "Frederik Hendriklaan
+  Frankenslag", NA,
+  59, 60, "21", "Scheveningseweg", NA,
+  60, 61, "21", "Kanaalweg", NA,
+  61, 62, "21", "Duinweg", NA,
+  62, 63, "21", "Nieuwe Duinweg", NA,
+  63, 33, "21", "Badhuisweg", NA,
+  
+  
+)  %>% rowwise() %>%
+  mutate(label = glue::glue("{label} \n [{lines}]")) %>%
+  mutate(label = htmltools::HTML(gsub("\n", "<br>", label))) %>%
+  ungroup()
+
+edges <- edges %>%
+  left_join(nodes %>% select(-c("label", "extras")), by = c("from" = "id")) %>%
+  rename(from_lat = lat, from_lon = lon) %>%
+  left_join(nodes %>%  select(-c("label", "extras")), by = c("to" = "id")) %>%
+  rename(to_lat = lat, to_lon = lon) %>%
+  mutate(
+    geometry = pmap(
+      list(from_lon, from_lat, to_lon, to_lat),
+      ~ st_linestring(matrix(c(..1, ..2, ..3, ..4), ncol = 2, byrow = TRUE))
+    )
+  ) %>%
+  st_as_sf(crs = 4326)
+
+nodes <- st_as_sf(nodes, coords = c("lon","lat"), crs = 4326)
+
+leaflet() %>%
+  addTiles() %>%
+  addPolylines(data = edges, 
+               label = ~label,
+               labelOptions = labelOptions(noHide = TRUE)) %>%
+  addCircleMarkers(data = nodes, label = ~ifelse(is.na(label), id, label))
+
+#
+# select lines
+selected_lines <- as.character(c(22)) # 
+cell_size <- 100
+
+all_edges <- edges %>% st_drop_geometry() %>% select(c("from", "to", "label", "lines", "extras")) %>%
+  mutate(label = gsub("<br>", "\n", label)) %>% mutate(lines = strsplit(lines, ","))
+
+all_nodes <- nodes%>% st_transform(28992)
+coords <- st_coordinates(all_nodes)
+
+all_nodes$x <- coords[,1]
+all_nodes$y <- coords[,2]
+
+all_nodes <- all_nodes %>% st_drop_geometry() 
+
+all_nodes$x <- floor((all_nodes$x - min(all_nodes$x)) / cell_size) + 1
+all_nodes$y <- floor((all_nodes$y - min(all_nodes$y)) / cell_size) + 1
+
+
+# 1. Filter Edges
+edges <- all_edges %>%
+  filter(map_lgl(lines, ~ any(.x %in% selected_lines)))
+
+# 2. Filter Nodes (based on the filtered edges)
+active_nodes <- unique(c(edges$from, edges$to))
+
+nodes <- all_nodes %>%
+  filter(id %in% active_nodes)
+
+
+node_lines <- glue::glue(
+  '{nodes$id} [pos="{nodes$x},{nodes$y}!" , label = "{ifelse(is.na(nodes$label), "", nodes$label)}" {ifelse(is.na(nodes$extras), "", paste0(", ", nodes$extras))}]'
+)
+
+edge_lines <- glue::glue(
+  '{edges$from} -> {edges$to} [label = "{ifelse(is.na(edges$label), "", edges$label)}" {ifelse(is.na(edges$extras), "", paste0(", ", edges$extras))}]'
+)
+
+
+graph_code <- glue::glue('
+digraph {{
+  layout = neato
+  node [shape = circle, style = filled, fillcolor = lightgray, color = gray, height=0.1, label = "", fontsize = 40, fontname = "Arial"]
+  edge [color = gray, fontsize = 30, fontname = "Arial", dir = none, penwidth=10]
+  
+  {paste(node_lines, collapse = "\n")}
+  
+  {paste(edge_lines, collapse = "\n")}
+}}
+')
+
+graph_code
+grViz(graph_code)
+
+graph_code %>% writeLines("htm_bus_routes.gv")
+graph <- readLines("htm_bus_routes.gv")
+graph <- graph %>% grViz() %>% export_svg()
+graph %>% writeLines("htm_bus_routes.svg")
+
+system2(
+  "inkscape",
+  args = c(
+    "htm_bus_routes.svg",
+    "--export-type=pdf",
+    "--actions=select-all;transform-rotate:0;page-fit-to-selection;export-do"
+  ),
+  stdout = FALSE,
+  stderr = FALSE
+)
+
+
