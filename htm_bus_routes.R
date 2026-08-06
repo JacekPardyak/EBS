@@ -87,6 +87,39 @@ nodes <- tribble(
   52.10837087743532, 4.290323960751022, NA, NA,
   # buslijn 22
   52.038997120036115, 4.300038270590188, "RSC", NA,
+  52.02657684851509, 4.308118518084501, NA, NA,
+  52.028430877772486, 4.31332411961957, NA, NA,
+  52.03064562035709, 4.311736275844683, NA, NA,
+  52.032654511572204, 4.317659934943437, NA, NA,
+  52.034364464577386, 4.316036003823622, NA, NA,
+  52.0523299984256, 4.313090265747609, NA, NA,
+  52.05350757599318, 4.31847981402949, NA, NA,
+  52.05382919967334, 4.31819281766745, NA, NA,
+  52.05591199128298, 4.324028300758467, NA, NA,
+  52.06334821148327, 4.3131354043946315, NA, NA,
+  52.06872051171127, 4.32278113620393, "SHS", NA,
+  52.07012609432338, 4.326050686891339, NA, NA,
+  52.067360794530785, 4.328624206479269, NA, NA,
+  52.06952951407348, 4.336738606398646, NA, NA,
+  52.079387705984146, 4.324865842672349, "CST", NA,
+  52.07608797294764, 4.317909835618613, NA, NA,
+  52.08117645891795, 4.3088841023594595, NA, NA,
+  52.081509182093754, 4.3095902976506935, NA, NA,
+  52.08781541945102, 4.30328122564203, NA, NA,
+  52.088597277370106, 4.306711664227057, NA, NA,
+  52.102359631416775, 4.300873822338169, NA, NA,
+  52.10614682282549, 4.302390577120626, NA, NA,
+  52.109991665646, 4.29674346239955, NA, NA,
+  52.11116960762506, 4.298003499375432, NA, NA,
+  52.10229154326181, 4.278634615003911, NA, NA,
+  52.09686304797173, 4.270566759845541, NA, NA,
+  52.09192454989291, 4.265447810867805, NA, NA,
+  52.09119530486788, 4.265144782669229, NA, NA,
+  52.09030059868833, 4.262627445866668, NA, NA,
+  52.09006147186341, 4.258156288790878, NA, NA,
+  52.08710206086659, 4.253937009770381, NA, NA,
+  52.088049303183055, 4.252038704867292, "DUD", NA,
+  
 ) %>%
   mutate(id = row_number())
 
@@ -111,10 +144,10 @@ edges <- tribble(
   64, 12, "22,23", "Schaapweg", NA,
   12, 13, "23", "Generaal Spoorlaan", NA,
   13, 14, "23", "Steenvoordelaan", NA,
-  14, 15, "23", "Sir Winston Churchilllaan
+  14, 15, "22,23", "Sir Winston Churchilllaan
   Generaal Eisenhowerplein", NA,
-  15, 16, "23", "Sir Winston Churchilllaan", NA,
-  16, 17, "23", "Huis te Landelaan", NA,
+  15, 16, "22,23", "Sir Winston Churchilllaan", NA,
+  16, 17, "22,23", "Huis te Landelaan", NA,
   17, 18, "23", "Generaal Spoorlaan
   Hendrik Ravesteijnplein
   Lindelaan", NA,
@@ -133,10 +166,11 @@ edges <- tribble(
   Van Alkemadelaan", NA,
   28, 29, "23", "Van Alkemadelaan", NA,
   29, 30, "23", "Van Alkemadelaan", NA,
-  30, 31, "23", "Stevinstraat", NA,
-  31, 32, "23", "Gentsestraat", NA,
-  32, 33, "23", "Harstenhoekweg", NA,
-  33, 34, "21,23", "Badhuisweg
+  30, 88, "23", "Stevinstraat", NA,
+  88, 31, "22,23", "Stevinstraat", NA,
+  31, 32, "22,23", "Gentsestraat", NA,
+  32, 33, "22,23", "Harstenhoekweg", NA,
+  33, 34, "21,22,23", "Badhuisweg
   Kurhausweg", NA,
   34, 35, "21,23", "Gevers Deynootweg
   Zwarte Pad", NA,
@@ -187,7 +221,69 @@ edges <- tribble(
   62, 63, "21", "Nieuwe Duinweg", NA,
   63, 33, "21", "Badhuisweg", NA,
   
-  
+  12, 65, "22", "Schaapweg
+  Monseigneur Bekkerslaan", NA,
+  65, 66, "22", "Dr. H.J. van Mooklaan", NA,
+  66, 67, "22", "Dr. H.J. van Mooklaan", NA,
+  67, 68, "22", "Wethouder Brederodelaan", NA,
+  68, 69, "22", "Prinses Beatrixlaan", NA,
+  69, 14, "22", "Sir Winston Churchilllaan", NA,
+  17, 70, "22", "Huis te Landelaan
+  Alberdingk Thijmstraat", NA,
+  70, 71, "22", "Hasebroekstraat
+  Van Meursstraat
+  Ledeganckplein", NA,
+  71, 72, "22", "Van Zeggelenlaan", NA,
+  72, 73, "22", "Jan van Beersstraat", NA,
+  73, 74, "22", "De Genestetlaan
+  Slachthuislaan
+  Calandplein
+  Calandstraat ", NA,
+  74, 75, "22", "Waldorpstraat", NA,
+  75, 76, "22", "Waldorpstraat", NA,
+  76, 77, "22", "Rijswijkseweg", NA,
+  77, 78, "22", "Neherkade
+  Trekvlietbrug
+  Mercuriusweg", NA,
+  78, 79, "22", "Binckhorstlaan
+  Lekstraat
+  (via Schedeldoekshaven
+  korte oprit
+  Prins Bernhardviaduct)", NA,
+  79, 80, "22", "(via Prins Bernhardviaduct)
+  Schedeldoekshaven", NA,
+  80, 81, "22", "Spui
+  Hofweg
+  Buitenhof
+  Kneuterdijk", NA,
+  81, 82, "22", "Lange Voorhout", NA,
+  82, 83, "22", "Parkstraat
+  Alexanderstraat
+  (via Plein 1813)", NA,
+  83, 84, "22", "Javastraat", NA,
+  84, 85, "22", "Nassauplein
+  Bankastraat
+  Dr. Aletta Jacobsweg
+  (via George Maduroplein)
+  Plesmanweg
+  Badhuisweg", NA,
+  85, 86, "22", "Pompstationsweg", NA,
+  86, 87, "22", "Doorniksestraat", NA,
+  87, 88, "22", "Gentsestraat", NA,
+  34, 89, "22", "Gevers Deynootweg
+  Badhuiskade
+  Juriaan Kokstraat
+  Prins Willemstraat", NA,
+  89, 90, "22", "Duinstraat
+  Westduinweg", NA,
+  90, 91, "22", "Duinstraat
+  Westduinweg", NA,
+  91, 92, "22", "Duindorpdam", NA,
+  92, 93, "22", "Nierboerweg", NA,
+  93, 94, "22", "Tesselsestraat
+  Tesselseplein", NA,
+  94, 95, "22", "Pluvierstraat", NA,
+  95, 96, "22", "Duivelandsestraat", NA,
 )  %>% rowwise() %>%
   mutate(label = glue::glue("{label} \n [{lines}]")) %>%
   mutate(label = htmltools::HTML(gsub("\n", "<br>", label))) %>%
