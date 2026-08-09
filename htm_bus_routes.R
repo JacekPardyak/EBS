@@ -6,7 +6,7 @@ library(DiagrammeRsvg)
 
 
 #// 20
-#// 28
+#// Buslijn 28, VST -Voorburg, ZUS- Zuiderstrand 
 #// 29
 #// Buslijn 21, VRR - Vrederust, SNO - Scheveningen Noord
 
@@ -119,7 +119,9 @@ nodes <- tribble(
   52.09006147186341, 4.258156288790878, NA, NA,
   52.08710206086659, 4.253937009770381, NA, NA,
   52.088049303183055, 4.252038704867292, "DUD", NA,
+  # buslijn 28
   
+  52.095772724256896, 4.261277935813561, "ZUS", NA,
 ) %>%
   mutate(id = row_number())
 
@@ -284,6 +286,8 @@ edges <- tribble(
   Tesselseplein", NA,
   94, 95, "22", "Pluvierstraat", NA,
   95, 96, "22", "Duivelandsestraat", NA,
+  
+  20, 97, "28", "NA", NA
 )  %>% rowwise() %>%
   mutate(label = glue::glue("{label} \n [{lines}]")) %>%
   mutate(label = htmltools::HTML(gsub("\n", "<br>", label))) %>%
@@ -313,7 +317,7 @@ leaflet() %>%
 
 #
 # select lines
-selected_lines <- as.character(c(22)) # 
+selected_lines <- as.character(c(28)) # 
 cell_size <- 100
 
 all_edges <- edges %>% st_drop_geometry() %>% select(c("from", "to", "label", "lines", "extras")) %>%
@@ -369,12 +373,12 @@ grViz(graph_code)
 graph_code %>% writeLines("htm_bus_routes.gv")
 graph <- readLines("htm_bus_routes.gv")
 graph <- graph %>% grViz() %>% export_svg()
-graph %>% writeLines("htm_bus_routes.svg")
+graph %>% writeLines("htm_bus_routes_28.svg")
 
 system2(
   "inkscape",
   args = c(
-    "htm_bus_routes.svg",
+    "htm_bus_routes_28.svg",
     "--export-type=pdf",
     "--actions=select-all;transform-rotate:0;page-fit-to-selection;export-do"
   ),

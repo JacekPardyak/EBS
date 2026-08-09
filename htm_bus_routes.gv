@@ -3,161 +3,81 @@ digraph {
   node [shape = circle, style = filled, fillcolor = lightgray, color = gray, height=0.1, label = "", fontsize = 40, fontname = "Arial"]
   edge [color = gray, fontsize = 30, fontname = "Arial", dir = none, penwidth=10]
   
-  12 [pos="57,12!" , label = "" ]
-14 [pos="69,10!" , label = "" ]
-15 [pos="71,13!" , label = "RST" ]
-16 [pos="74,15!" , label = "" ]
-17 [pos="71,18!" , label = "" ]
-31 [pos="51,94!" , label = "" ]
-32 [pos="49,96!" , label = "" ]
+  5 [pos="24,43!" , label = "" ]
+8 [pos="32,37!" , label = "" ]
+9 [pos="39,27!" , label = "" ]
 33 [pos="47,95!" , label = "" ]
 34 [pos="46,96!" , label = "" ]
-64 [pos="56,14!" , label = "RSC" ]
-65 [pos="62,1!" , label = "" ]
-66 [pos="65,3!" , label = "" ]
-67 [pos="64,5!" , label = "" ]
-68 [pos="68,7!" , label = "" ]
-69 [pos="67,9!" , label = "" ]
-70 [pos="65,29!" , label = "" ]
-71 [pos="69,30!" , label = "" ]
-72 [pos="69,31!" , label = "" ]
-73 [pos="73,33!" , label = "" ]
-74 [pos="66,41!" , label = "" ]
-75 [pos="72,47!" , label = "SHS" ]
-76 [pos="75,49!" , label = "" ]
-77 [pos="76,46!" , label = "" ]
-78 [pos="82,48!" , label = "" ]
-79 [pos="74,59!" , label = "CST" ]
-80 [pos="69,55!" , label = "" ]
-81 [pos="63,61!" , label = "" ]
-82 [pos="63,62!" , label = "" ]
-83 [pos="59,69!" , label = "" ]
-84 [pos="62,70!" , label = "" ]
-85 [pos="58,85!" , label = "" ]
-86 [pos="59,89!" , label = "" ]
-87 [pos="55,93!" , label = "" ]
-88 [pos="56,95!" , label = "" ]
-89 [pos="43,85!" , label = "" ]
-90 [pos="37,79!" , label = "" ]
-91 [pos="33,74!" , label = "" ]
-92 [pos="33,73!" , label = "" ]
-93 [pos="31,72!" , label = "" ]
-94 [pos="28,72!" , label = "" ]
-95 [pos="25,68!" , label = "" ]
-96 [pos="24,69!" , label = "DUD" ]
+35 [pos="50,101!" , label = "SNO" ]
+36 [pos="31,7!" , label = "VRR" ]
+39 [pos="30,20!" , label = "" ]
+49 [pos="37,12!" , label = "" ]
+50 [pos="36,31!" , label = "" ]
+51 [pos="27,32!" , label = "" ]
+52 [pos="20,40!" , label = "" ]
+53 [pos="40,52!" , label = "" ]
+54 [pos="41,59!" , label = "" ]
+55 [pos="43,65!" , label = "" ]
+56 [pos="42,69!" , label = "" ]
+57 [pos="43,70!" , label = "" ]
+58 [pos="41,74!" , label = "" ]
+59 [pos="45,82!" , label = "" ]
+60 [pos="44,82!" , label = "" ]
+61 [pos="48,86!" , label = "" ]
+62 [pos="48,87!" , label = "" ]
+63 [pos="51,92!" , label = "" ]
   
-  64 -> 12 [label = "Schaapweg 
-[22,23]" ]
-14 -> 15 [label = "Sir Winston Churchilllaan
-  Generaal Eisenhowerplein 
-[22,23]" ]
-15 -> 16 [label = "Sir Winston Churchilllaan 
-[22,23]" ]
-16 -> 17 [label = "Huis te Landelaan 
-[22,23]" ]
-88 -> 31 [label = "Stevinstraat 
-[22,23]" ]
-31 -> 32 [label = "Gentsestraat 
-[22,23]" ]
-32 -> 33 [label = "Harstenhoekweg 
-[22,23]" ]
+  8 -> 50 [label = "Leyweg 
+[21,23,26]" ]
+50 -> 9 [label = "Leyweg 
+[21,23]" ]
 33 -> 34 [label = "Badhuisweg
   Kurhausweg 
 [21,22,23]" ]
-12 -> 65 [label = "Schaapweg
-  Monseigneur Bekkerslaan 
-[22]" ]
-65 -> 66 [label = "Dr. H.J. van Mooklaan 
-[22]" ]
-66 -> 67 [label = "Dr. H.J. van Mooklaan 
-[22]" ]
-67 -> 68 [label = "Wethouder Brederodelaan 
-[22]" ]
-68 -> 69 [label = "Prinses Beatrixlaan 
-[22]" ]
-69 -> 14 [label = "Sir Winston Churchilllaan 
-[22]" ]
-17 -> 70 [label = "Huis te Landelaan
-  Alberdingk Thijmstraat 
-[22]" ]
-70 -> 71 [label = "Hasebroekstraat
-  Van Meursstraat
-  Ledeganckplein 
-[22]" ]
-71 -> 72 [label = "Van Zeggelenlaan 
-[22]" ]
-72 -> 73 [label = "Jan van Beersstraat 
-[22]" ]
-73 -> 74 [label = "De Genestetlaan
-  Slachthuislaan
-  Calandplein
-  Calandstraat  
-[22]" ]
-74 -> 75 [label = "Waldorpstraat 
-[22]" ]
-75 -> 76 [label = "Waldorpstraat 
-[22]" ]
-76 -> 77 [label = "Rijswijkseweg 
-[22]" ]
-77 -> 78 [label = "Neherkade
-  Trekvlietbrug
-  Mercuriusweg 
-[22]" ]
-78 -> 79 [label = "Binckhorstlaan
-  Lekstraat
-  (via Schedeldoekshaven
-  korte oprit
-  Prins Bernhardviaduct) 
-[22]" ]
-79 -> 80 [label = "(via Prins Bernhardviaduct)
-  Schedeldoekshaven 
-[22]" ]
-80 -> 81 [label = "Spui
-  Hofweg
-  Buitenhof
-  Kneuterdijk 
-[22]" ]
-81 -> 82 [label = "Lange Voorhout 
-[22]" ]
-82 -> 83 [label = "Parkstraat
-  Alexanderstraat
-  (via Plein 1813) 
-[22]" ]
-83 -> 84 [label = "Javastraat 
-[22]" ]
-84 -> 85 [label = "Nassauplein
-  Bankastraat
-  Dr. Aletta Jacobsweg
-  (via George Maduroplein)
-  Plesmanweg
-  Badhuisweg 
-[22]" ]
-85 -> 86 [label = "Pompstationsweg 
-[22]" ]
-86 -> 87 [label = "Doorniksestraat 
-[22]" ]
-87 -> 88 [label = "Gentsestraat 
-[22]" ]
-34 -> 89 [label = "Gevers Deynootweg
-  Badhuiskade
-  Juriaan Kokstraat
-  Prins Willemstraat 
-[22]" ]
-89 -> 90 [label = "Duinstraat
-  Westduinweg 
-[22]" ]
-90 -> 91 [label = "Duinstraat
-  Westduinweg 
-[22]" ]
-91 -> 92 [label = "Duindorpdam 
-[22]" ]
-92 -> 93 [label = "Nierboerweg 
-[22]" ]
-93 -> 94 [label = "Tesselsestraat
-  Tesselseplein 
-[22]" ]
-94 -> 95 [label = "Pluvierstraat 
-[22]" ]
-95 -> 96 [label = "Duivelandsestraat 
-[22]" ]
+34 -> 35 [label = "Gevers Deynootweg
+  Zwarte Pad 
+[21,23]" ]
+39 -> 9 [label = "Hengelolaan 
+[21,25]" ]
+36 -> 49 [label = "Erasmusweg 
+[21]" ]
+49 -> 39 [label = "Vrederustlaan 
+[21]" ]
+8 -> 51 [label = "Escamplaan 
+[21]" ]
+51 -> 52 [label = "Houtwijklaan
+  Groen van Prinstererlaan 
+[21]" ]
+52 -> 5 [label = "Albardastraat 
+[21]" ]
+5 -> 53 [label = "Appelstraat
+  Mient
+  Weimarstraat 
+[21]" ]
+53 -> 54 [label = "Valkenboslaan 
+[21]" ]
+54 -> 55 [label = "Beeklaan
+  Groot Hertoginnelaan 
+[21]" ]
+55 -> 56 [label = "Valeriusstraat
+  Aert van der Goesstraat 
+[21]" ]
+56 -> 57 [label = "Cornelis de Wittlaan 
+[21]" ]
+57 -> 58 [label = "Stadhouderslaan
+  Statenplein 
+[21]" ]
+58 -> 59 [label = "Frederik Hendriklaan
+  Frankenslag 
+[21]" ]
+59 -> 60 [label = "Scheveningseweg 
+[21]" ]
+60 -> 61 [label = "Kanaalweg 
+[21]" ]
+61 -> 62 [label = "Duinweg 
+[21]" ]
+62 -> 63 [label = "Nieuwe Duinweg 
+[21]" ]
+63 -> 33 [label = "Badhuisweg 
+[21]" ]
 }
