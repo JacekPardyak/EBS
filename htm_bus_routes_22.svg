@@ -327,7 +327,7 @@
 <text text-anchor="middle" x="3807.8249" y="-3874.4061" font-family="Arial" font-size="30.00" fill="#000000"> &#160;(via Schedeldoekshaven</text>
 <text text-anchor="middle" x="3807.8249" y="-3838.4061" font-family="Arial" font-size="30.00" fill="#000000"> &#160;korte oprit</text>
 <text text-anchor="middle" x="3807.8249" y="-3802.4061" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Prins Bernhardviaduct) </text>
-<text text-anchor="middle" x="3807.8249" y="-3766.4061" font-family="Arial" font-size="30.00" fill="#000000">[22]</text>
+<text text-anchor="middle" x="3807.8249" y="-3766.4061" font-family="Arial" font-size="30.00" fill="#000000">[22,28]</text>
 </g>
 <!-- 80 -->
 <g id="node26" class="node">
@@ -340,7 +340,7 @@
 <path fill="none" stroke="#c0c0c0" stroke-width="10" d="M3619.4497,-4137.0047C3526.3508,-4062.5255 3341.1149,-3914.3368 3315.5263,-3893.866"/>
 <text text-anchor="middle" x="3286.6375" y="-4096.4353" font-family="Arial" font-size="30.00" fill="#000000">(via Prins Bernhardviaduct)</text>
 <text text-anchor="middle" x="3286.6375" y="-4060.4353" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Schedeldoekshaven </text>
-<text text-anchor="middle" x="3286.6375" y="-4024.4353" font-family="Arial" font-size="30.00" fill="#000000">[22]</text>
+<text text-anchor="middle" x="3286.6375" y="-4024.4353" font-family="Arial" font-size="30.00" fill="#000000">[22,28]</text>
 </g>
 <!-- 81 -->
 <g id="node27" class="node">
@@ -355,7 +355,7 @@
 <text text-anchor="middle" x="3008.9241" y="-4224.6245" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Hofweg</text>
 <text text-anchor="middle" x="3008.9241" y="-4188.6245" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Buitenhof</text>
 <text text-anchor="middle" x="3008.9241" y="-4152.6245" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Kneuterdijk </text>
-<text text-anchor="middle" x="3008.9241" y="-4116.6245" font-family="Arial" font-size="30.00" fill="#000000">[22]</text>
+<text text-anchor="middle" x="3008.9241" y="-4116.6245" font-family="Arial" font-size="30.00" fill="#000000">[22,28]</text>
 </g>
 <!-- 82 -->
 <g id="node28" class="node">
@@ -367,7 +367,7 @@
 <title>81&#45;&gt;82</title>
 <path fill="none" stroke="#c0c0c0" stroke-width="10" d="M2880.569,-4327.3711C2880.569,-4339.9895 2880.569,-4379.8163 2880.569,-4391.9541"/>
 <text text-anchor="middle" x="2769.6815" y="-4404.6626" font-family="Arial" font-size="30.00" fill="#000000">Lange Voorhout </text>
-<text text-anchor="middle" x="2769.6815" y="-4368.6626" font-family="Arial" font-size="30.00" fill="#000000">[22]</text>
+<text text-anchor="middle" x="2769.6815" y="-4368.6626" font-family="Arial" font-size="30.00" fill="#000000">[22,28]</text>
 </g>
 <!-- 83 -->
 <g id="node29" class="node">
@@ -381,7 +381,7 @@
 <text text-anchor="middle" x="2619.868" y="-4764.5227" font-family="Arial" font-size="30.00" fill="#000000">Parkstraat</text>
 <text text-anchor="middle" x="2619.868" y="-4728.5227" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Alexanderstraat</text>
 <text text-anchor="middle" x="2619.868" y="-4692.5227" font-family="Arial" font-size="30.00" fill="#000000"> &#160;(via Plein 1813) </text>
-<text text-anchor="middle" x="2619.868" y="-4656.5227" font-family="Arial" font-size="30.00" fill="#000000">[22]</text>
+<text text-anchor="middle" x="2619.868" y="-4656.5227" font-family="Arial" font-size="30.00" fill="#000000">[22,28]</text>
 </g>
 <!-- 84 -->
 <g id="node30" class="node">
@@ -477,9 +477,8 @@
 <g id="edge36" class="edge">
 <title>90&#45;&gt;91</title>
 <path fill="none" stroke="#c0c0c0" stroke-width="10" d="M1006.0792,-5616.3879C979.4697,-5583.126 748.0323,-5293.8294 722.7985,-5262.287"/>
-<text text-anchor="middle" x="761.9183" y="-5520.3375" font-family="Arial" font-size="30.00" fill="#000000">Duinstraat</text>
-<text text-anchor="middle" x="761.9183" y="-5484.3375" font-family="Arial" font-size="30.00" fill="#000000"> &#160;Westduinweg </text>
-<text text-anchor="middle" x="761.9183" y="-5448.3375" font-family="Arial" font-size="30.00" fill="#000000">[22]</text>
+<text text-anchor="middle" x="770.2553" y="-5484.3375" font-family="Arial" font-size="30.00" fill="#000000">Westduinweg </text>
+<text text-anchor="middle" x="770.2553" y="-5448.3375" font-family="Arial" font-size="30.00" fill="#000000">[22,28]</text>
 </g>
 <!-- 92 -->
 <g id="node38" class="node">

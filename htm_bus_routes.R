@@ -120,7 +120,18 @@ nodes <- tribble(
   52.08710206086659, 4.253937009770381, NA, NA,
   52.088049303183055, 4.252038704867292, "DUD", NA,
   # buslijn 28
-  
+  52.06596217482235, 4.355723235115545, NA, NA,
+  52.06750027742246, 4.353334698441314, NA, NA,
+  52.06566382847457, 4.3499293676919555, NA, NA,
+  52.068667251551076, 4.345553885818606, NA, NA,
+  52.06662825203775, 4.3399594586594805, NA, NA,
+  52.086917435237446, 4.30069057743426, NA, NA,
+  52.08603738374845, 4.29854327234878, NA, NA,
+  52.08720847866462, 4.297765138667696, NA, NA,
+  52.09578730312146, 4.286374058145798, NA, NA,
+  52.09507674508881, 4.285641453884565, NA, NA,
+  52.09529817967602, 4.284891873905936, NA, NA,
+  52.09063442429234, 4.278697688434002, NA, NA,
   52.095772724256896, 4.261277935813561, "ZUS", NA,
 ) %>%
   mutate(id = row_number())
@@ -154,7 +165,7 @@ edges <- tribble(
   Hendrik Ravesteijnplein
   Lindelaan", NA,
   18, 19, "23", "Haagweg", NA,
-  19, 20, "23", "Geestbrugweg
+  19, 97, "23", "Geestbrugweg
   Pr. Mariannelaan", NA,
   20, 21, "23", "Parkweg", NA,
   21, 22, "23", "Rozenboomlaan", NA,
@@ -213,7 +224,8 @@ edges <- tribble(
   55, 56, "21", "Valeriusstraat
   Aert van der Goesstraat", NA,
   56, 57, "21", "Cornelis de Wittlaan", NA,
-  57, 58, "21", "Stadhouderslaan
+  57, 108, "21", "Stadhouderslaan", NA,
+  108, 58, "21,28", "Stadhouderslaan
   Statenplein", NA,
   58, 59, "21", "Frederik Hendriklaan
   Frankenslag", NA,
@@ -247,19 +259,19 @@ edges <- tribble(
   77, 78, "22", "Neherkade
   Trekvlietbrug
   Mercuriusweg", NA,
-  78, 79, "22", "Binckhorstlaan
+  78, 79, "22,28", "Binckhorstlaan
   Lekstraat
   (via Schedeldoekshaven
   korte oprit
   Prins Bernhardviaduct)", NA,
-  79, 80, "22", "(via Prins Bernhardviaduct)
+  79, 80, "22,28", "(via Prins Bernhardviaduct)
   Schedeldoekshaven", NA,
-  80, 81, "22", "Spui
+  80, 81, "22,28", "Spui
   Hofweg
   Buitenhof
   Kneuterdijk", NA,
-  81, 82, "22", "Lange Voorhout", NA,
-  82, 83, "22", "Parkstraat
+  81, 82, "22,28", "Lange Voorhout", NA,
+  82, 83, "22,28", "Parkstraat
   Alexanderstraat
   (via Plein 1813)", NA,
   83, 84, "22", "Javastraat", NA,
@@ -278,8 +290,7 @@ edges <- tribble(
   Prins Willemstraat", NA,
   89, 90, "22", "Duinstraat
   Westduinweg", NA,
-  90, 91, "22", "Duinstraat
-  Westduinweg", NA,
+  90, 91, "22,28", "Westduinweg", NA,
   91, 92, "22", "Duindorpdam", NA,
   92, 93, "22", "Nierboerweg", NA,
   93, 94, "22", "Tesselsestraat
@@ -287,7 +298,25 @@ edges <- tribble(
   94, 95, "22", "Pluvierstraat", NA,
   95, 96, "22", "Duivelandsestraat", NA,
   
-  20, 97, "28", "NA", NA
+  20, 97, "23,28", "Prinses Mariannelaan", NA,
+  97, 98, "28", "Westenburgstraat
+  Regulusweg", NA,
+  98, 99, "28", "Maanweg", NA,
+  99, 100, "28", "Melkwegstraat", NA,
+  100, 101, "28", "Zonweg", NA,
+  101, 78, "28", "Binckhorstlaan", NA,
+  83, 102, "28", "Javastraat", NA,
+  102, 104, "28", "Scheveningseweg", NA,
+  104, 103, "28", "Carnegieplein
+  Anna Paulownastraat", "style=\"dashed\"",
+  103, 102, "28", "Laan van Meerdervoort", "style=\"dashed\"",
+  104, 105, "28", "Scheveningseweg", NA,
+  105, 106, "28", "Johan de Wittlaan", NA,
+  106, 107, "28", "Eisenhouwelaan", NA,
+  107, 108, "28", "Eisenhouwelaan", NA,
+  58, 90, "28", "Statenlaan", NA,
+  91, 109, "28", "Kranenburgweg", NA,
+  
 )  %>% rowwise() %>%
   mutate(label = glue::glue("{label} \n [{lines}]")) %>%
   mutate(label = htmltools::HTML(gsub("\n", "<br>", label))) %>%
@@ -373,12 +402,15 @@ grViz(graph_code)
 graph_code %>% writeLines("htm_bus_routes.gv")
 graph <- readLines("htm_bus_routes.gv")
 graph <- graph %>% grViz() %>% export_svg()
-graph %>% writeLines("htm_bus_routes_28.svg")
+
+file = glue::glue("htm_bus_routes_{selected_lines}.svg")
+
+graph %>% writeLines(file)
 
 system2(
   "inkscape",
   args = c(
-    "htm_bus_routes_28.svg",
+    file,
     "--export-type=pdf",
     "--actions=select-all;transform-rotate:0;page-fit-to-selection;export-do"
   ),
