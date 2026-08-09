@@ -5,7 +5,8 @@ library(DiagrammeR)
 library(DiagrammeRsvg)
 
 
-#// 20
+#// Buslijn 20, CST - Centraal Station, DUZ - Duinzigt
+
 #// Buslijn 28, VST - Voorburg, ZUS- Zuiderstrand
 
 #// Buslijn 29, RST - Rijswijk Station, OWW - Oude Waalsdorperweg
@@ -144,6 +145,16 @@ nodes <- tribble(
   52.09238892912594, 4.319646945900172, NA, NA,
   52.1071799136981, 4.3234490540297505, NA, NA,
   52.10887246504107, 4.322972266699014, "OWW", NA,
+  52.09097467865109, 4.315598369982811, NA, NA,
+  # buslijn 20
+  52.096612105286766, 4.3116108524308885, NA, NA,
+  52.09924647827617, 4.317330376574952, NA, NA,
+  52.10199249516108, 4.313859893326074, NA, NA,
+  52.10453401295247, 4.318160583192861, NA, NA,
+  52.10563085237022, 4.3228933984631395, "DUZ", NA,
+  52.104975744809714, 4.324090703631196, NA, NA,
+  52.106201286610755, 4.326850582182983, NA, NA,
+  52.106911377956706, 4.325694749099672, NA, NA,
   
 ) %>%
   mutate(id = row_number())
@@ -333,17 +344,32 @@ edges <- tribble(
   Rijswijkseplein", NA,
   110, 80, "29", "Pletterijkade
   Spui", NA,
-  79, 111, "29", "(via Prins Bernhardviaduct 
+  79, 111, "20,29", "(via Prins Bernhardviaduct 
   korte afrit)
   Koningstunnel
   Koningskade", NA,
-  111, 112, "29", "Zuid-Hollandlaan", NA,
-  112, 113, "29", "Zuid-Hollandlaan", NA,
-  113, 114, "29", "Jozef Israëlslaan", NA,
+  111, 112, "20,29", "Zuid-Hollandlaan", NA,
+  112, 113, "20,29", "Zuid-Hollandlaan", NA,
+  113, 114, "20,29", "Jozef Israëlslaan", NA,
   114, 115, "29", "Jozef Israëlsplein", NA,
   115, 28,  "29", "Wassenaarseweg", NA,
-  29, 116,  "29", "Oude Waalsdorperweg", NA,
+  122, 116,  "29", "Oude Waalsdorperweg", NA,
   116, 117,  "29", "Oude Waalsdorperweg", NA,
+  115, 118, "29", "Wassenaarseweg", "style=\"dashed\"",
+  118, 112, "29", "Jan van Nassaustraat", "style=\"dashed\"",
+  
+  114, 118, "20", "Jozef Israëlsplein", NA,
+  118, 119, "20", "Oostduinlaan", NA,
+  119, 120, "20", "Ruychrocklaan", NA,
+  120, 121, "20", "Van Hogenhoucklaan", NA,
+  121, 29, "20", "Waalsdorperweg", NA,
+  29, 122, "20,29", "Waalsdorperweg", NA,
+  122, 123, "20", "Waalsdorperweg", NA,
+  123, 124, "20", "Theo Mann-Bouwmeesterlaan", NA,
+  124, 125, "20", "Theo Mann-Bouwmeesterlaan", NA,
+  125, 126, "20", "Cees Laseurlaan", NA,
+  126, 123, "20", "Else Mauhslaan", NA,
+  
   
 
 )  %>% rowwise() %>%
@@ -375,7 +401,7 @@ leaflet() %>%
 
 #
 # select lines
-selected_lines <- as.character(c(29)) # 
+selected_lines <- as.character(c(20)) # 
 cell_size <- 100
 
 all_edges <- edges %>% st_drop_geometry() %>% select(c("from", "to", "label", "lines", "extras")) %>%
