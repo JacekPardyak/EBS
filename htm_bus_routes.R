@@ -6,19 +6,16 @@ library(DiagrammeRsvg)
 
 
 #// Buslijn 20, CST - Centraal Station, DUZ - Duinzigt
-
-#// Buslijn 28, VST - Voorburg, ZUS- Zuiderstrand
-
-#// Buslijn 29, RST - Rijswijk Station, OWW - Oude Waalsdorperweg
-
 #// Buslijn 21, VRR - Vrederust, SNO - Scheveningen Noord
-
 #// Buslijn 22, RSC - Rijswijk De Schilp, DUD - Den Haag Duindorp
-
 #// Buslijn 23, KDU - Den Haag Kijkduin, SNO - Scheveningen Noord
-
+#// Buslijn 24, KDU - Den Haag Kijkduin, SMA - Station Mariahoeve
 #// Buslijn 25, VRR - Vrederust, GMA - Grote Markt
 
+#// Buslijn 28, VST - Voorburg, ZUS- Zuiderstrand
+#// Buslijn 29, RST - Rijswijk Station, OWW - Oude Waalsdorperweg
+
+# 60 , popraw
 
 nodes <- tribble(
   ~lat, ~lon, ~label, ~extras, 
@@ -155,15 +152,41 @@ nodes <- tribble(
   52.104975744809714, 4.324090703631196, NA, NA,
   52.106201286610755, 4.326850582182983, NA, NA,
   52.106911377956706, 4.325694749099672, NA, NA,
-  
+  # buslijn 24
+  52.06607154458135, 4.22400290388312, NA, NA,
+  52.06863643762562, 4.231767197531017, NA, NA,
+  52.0680985599852, 4.232407459788695, NA, NA,
+  52.07178571921262, 4.241282253127006, NA, NA,
+  52.072260537478115, 4.24087455736056, NA, NA,
+  52.085338606981104, 4.272478144023726, NA, NA,
+  52.08465553520565, 4.272522086226163, NA, NA, #  4.2729219503352915
+  52.08531879447981, 4.273957498397484, NA, NA,
+  52.085870045029964, 4.273538347992754, NA, NA,
+  52.087089342249676, 4.278304103575726, NA, NA,
+  52.08501503561534, 4.283207712845507, NA, NA,
+  52.081248812994936, 4.330436565828274, NA, NA,
+  52.08230602373862, 4.328591284989012, NA, NA,
+  52.09678981186296, 4.361146857605966, NA, NA,
+  52.09073367460737, 4.366830118684247, "SMA", NA,
+  52.102703687525505, 4.284748482489056, NA, NA,
+  # buslijn 26
+  52.05756081318843, 4.22661969024213, NA, NA,
+  52.05782466964611, 4.227703338370401, NA, NA,
+  52.05427681958315, 4.23340322877256, NA, NA,
+  52.05518478371614, 4.241328102952764, NA, NA,
+  52.05757236055924, 4.249266131719319, NA, NA,
+  52.059352034583725, 4.292359731432047, NA, NA,
+  52.055272455234494, 4.307502754348271, NA, NA,
+  52.061304578864245, 4.316197307099568, NA, NA,
 ) %>%
   mutate(id = row_number())
 
 edges <- tribble(
   ~from, ~to, ~lines, ~label, ~extras,
-  1, 2, "23", "Hoek van Hollandlaan
+  1, 2, "23,24,26", "Hoek van Hollandlaan
   Deltaplein", NA,
-  2, 3, "23", "Kijkduinsestraat", NA,
+  2, 127, "23,24,26", "Kijkduinsestraat", NA,
+  127, 3, "23,26", "Kijkduinsestraat", NA,
   3, 4, "23", "Laan van Meerdervoort
   De Sav. Lohmanplein", NA,
   4, 5, "23", "Thorbeckelaann", NA,
@@ -216,12 +239,12 @@ edges <- tribble(
   38, 39, "25", "Hengelolaan", NA,
   39,  9, "21,25", "Hengelolaan", NA,
   10, 40, "25", "Maartensdijklaan", NA,
-  40, 41, "25", "Meppelweg
+  40, 41, "25,26", "Meppelweg
   Almeloplein", NA,
-  41, 42, "25", "Loevesteinlaan", NA,
-  42, 43, "25", "Vreeswijkstraat
+  41, 42, "25,26", "Loevesteinlaan", NA,
+  42, 43, "25,26", "Vreeswijkstraat
   Soestdijksekade", NA,
-  43, 44, "25", "Soestdijkseplein
+  43, 44, "25,26", "Soestdijkseplein
   Schaarsbergenstraat
   Terletstraat", NA,
   44, 45, "25", "Kempstraat
@@ -234,9 +257,10 @@ edges <- tribble(
   
   36, 49, "21", "Erasmusweg", NA,
   49, 39, "21", "Vrederustlaan", NA,
-   8, 51, "21", "Escamplaan", NA,
-  51, 52, "21", "Houtwijklaan
-  Groen van Prinstererlaan", NA,
+   8, 51, "21,26", "Escamplaan", NA,
+  51, 147, "21,26", "Houtwijklaan", NA,
+  147, 52, "21", "Groen van Prinstererlaan", NA,
+  
   52, 5, "21", "Albardastraat", NA,
    5, 53, "21", "Appelstraat
   Mient
@@ -244,16 +268,22 @@ edges <- tribble(
   53, 54, "21", "Valkenboslaan", NA,
   54, 55, "21", "Beeklaan
   Groot Hertoginnelaan", NA,
-  55, 56, "21", "Valeriusstraat
-  Aert van der Goesstraat", NA,
-  56, 57, "21", "Cornelis de Wittlaan", NA,
+  55, 136, "21", "Valeriusstraat", NA,
+  136, 56, "21,24", "Aert van der Goesstraat", NA,
+  
+  
+  56, 57, "21,24", "Cornelis de Wittlaan", NA,
   57, 108, "21", "Stadhouderslaan", NA,
   108, 58, "21,28", "Stadhouderslaan
   Statenplein", NA,
   58, 59, "21", "Frederik Hendriklaan
   Frankenslag", NA,
   59, 60, "21", "Scheveningseweg", NA,
-  60, 61, "21", "Kanaalweg", NA,
+  60, 142, "21", "Kanaalweg", NA,
+  142, 61, "21", "Kanaalweg", NA,
+  62, 142, "21", "Pansierstraat
+  Symonszstraat", "style=\"dashed\"",
+  
   61, 62, "21", "Duinweg", NA,
   62, 63, "21", "Nieuwe Duinweg", NA,
   63, 33, "21", "Badhuisweg", NA,
@@ -272,14 +302,14 @@ edges <- tribble(
   Ledeganckplein", NA,
   71, 72, "22,29", "Van Zeggelenlaan", NA,
   72, 73, "22,29", "Jan van Beersstraat", NA,
-  73, 74, "22,29", "De Genestetlaan
-  Slachthuislaan
-  Calandplein
-  Calandstraat ", NA,
-  74, 75, "22,29", "Waldorpstraat", NA,
-  75, 76, "22,29", "Waldorpstraat", NA,
-  76, 77, "22", "Rijswijkseweg", NA,
-  77, 78, "22", "Neherkade
+  73, 150, "22,29", "De Genestetlaan
+  Slachthuislaan", NA,
+  150, 74, "22,26,29", "Calandstraat ", NA,
+  
+  74, 75, "22,26,29", "Waldorpstraat", NA,
+  75, 76, "22,26,29", "Waldorpstraat", NA,
+  76, 77, "22,26", "Rijswijkseweg", NA,
+  77, 78, "22,26", "Neherkade
   Trekvlietbrug
   Mercuriusweg", NA,
   78, 79, "22,28", "Binckhorstlaan
@@ -287,14 +317,14 @@ edges <- tribble(
   (via Schedeldoekshaven
   korte oprit
   Prins Bernhardviaduct)", NA,
-  79, 80, "22,28,29", "(via Prins Bernhardviaduct)
+  79, 80, "22,24,28,29", "(via Prins Bernhardviaduct)
   Schedeldoekshaven", NA,
-  80, 81, "22,28", "Spui
+  80, 81, "22,24,28", "Spui
   Hofweg
   Buitenhof
   Kneuterdijk", NA,
-  81, 82, "22,28", "Lange Voorhout", NA,
-  82, 83, "22,28", "Parkstraat
+  81, 82, "22,24,28", "Lange Voorhout", NA,
+  82, 83, "22,24,28", "Parkstraat
   Alexanderstraat
   (via Plein 1813)", NA,
   83, 84, "22", "Javastraat", NA,
@@ -321,18 +351,18 @@ edges <- tribble(
   94, 95, "22", "Pluvierstraat", NA,
   95, 96, "22", "Duivelandsestraat", NA,
   
-  20, 97, "23,28", "Prinses Mariannelaan", NA,
-  97, 98, "28", "Westenburgstraat
+  20, 97, "23,26,28", "Prinses Mariannelaan", NA,
+  97, 98, "26,28", "Westenburgstraat
   Regulusweg", NA,
-  98, 99, "28", "Maanweg", NA,
-  99, 100, "28", "Melkwegstraat", NA,
-  100, 101, "28", "Zonweg", NA,
-  101, 78, "28", "Binckhorstlaan", NA,
-  83, 102, "28", "Javastraat", NA,
-  102, 104, "28", "Scheveningseweg", NA,
-  104, 103, "28", "Carnegieplein
+  98, 99, "26,28", "Maanweg", NA,
+  99, 100, "26,28", "Melkwegstraat", NA,
+  100, 101, "26,28", "Zonweg", NA,
+  101, 78, "26,28", "Binckhorstlaan", NA,
+  83, 102, "24,28", "Javastraat", NA,
+  102, 104, "24,28", "Scheveningseweg", NA,
+  104, 103, "24,28", "Carnegieplein
   Anna Paulownastraat", "style=\"dashed\"",
-  103, 102, "28", "Laan van Meerdervoort", "style=\"dashed\"",
+  103, 102, "24,28", "Laan van Meerdervoort", "style=\"dashed\"",
   104, 105, "28", "Scheveningseweg", NA,
   105, 106, "28", "Johan de Wittlaan", NA,
   106, 107, "28", "Eisenhouwelaan", NA,
@@ -370,8 +400,40 @@ edges <- tribble(
   125, 126, "20", "Cees Laseurlaan", NA,
   126, 123, "20", "Else Mauhslaan", NA,
   
+  127, 128, "24", "Machiel Vrijenhoeklaan", NA,
+  128, 129, "24", "Muurbloemweg", NA,
+  129, 130, "24", "Balsemienlaan", NA,
+  130, 131, "24", "De Sav. Lohmanlaan", NA,
+  131, 132, "24", "Sportlaan", NA,
+  132, 133, "24", "Houtrustweg", NA,
+  133, 134, "24", "Houtrustbrug", NA,
+  134, 135, "24", "Conradkade",  "style=\"dashed\"",
+  135,  56, "24", "Cornelis de Wittlaan",  "style=\"dashed\"",
+  136, 134, "24", "Pres. Kennedylaan", NA,
+  57,  137, "24", "Stadhouderslaan", NA,
+  137, 104, "24", "Groot Hertoginnelaan", NA,
+   79, 138, "24", "Prins Bernhardviaduct", NA,
+  138, 139, "24", "Prins Clauslaan", NA,
+  139,  27, "24", "Theresiastraat", NA,
+   27, 140, "24", "Theresiastraat
+  De Eerensplein
+  Vlaskamp
+  Diamanthorst", NA,
+  140, 141, "24", "Hofzichtlaan", NA,
   
-
+    3, 143, "26", "Ockenburghstraat", NA,
+  143, 144, "26", "Beethovenlaan", NA,
+  144, 145, "26", "Pisuissestraat", NA,
+  145, 146, "26", "Arnold Spoelplein
+  Lisztstraat", NA,
+  146, 147, "26", "Oude Haagweg", NA,
+  50, 40, "26", "Meppelweg", NA,
+  44, 148, "26", "De la Reyweg
+  Veluweplein", NA,
+  148, 149, "26", "Troelstrakade", NA,
+  149, 150, "26", "Hildebrandplein
+  Neherkade", NA,
+  
 )  %>% rowwise() %>%
   mutate(label = glue::glue("{label} \n [{lines}]")) %>%
   mutate(label = htmltools::HTML(gsub("\n", "<br>", label))) %>%
@@ -401,7 +463,7 @@ leaflet() %>%
 
 #
 # select lines
-selected_lines <- as.character(c(20)) # 
+selected_lines <- as.character(setdiff(20:29, 27)) # 
 cell_size <- 100
 
 all_edges <- edges %>% st_drop_geometry() %>% select(c("from", "to", "label", "lines", "extras")) %>%
@@ -458,7 +520,8 @@ graph_code %>% writeLines("htm_bus_routes.gv")
 graph <- readLines("htm_bus_routes.gv")
 graph <- graph %>% grViz() %>% export_svg()
 
-file = glue::glue("htm_bus_routes_{selected_lines}.svg")
+str = paste(selected_lines, collapse = "_")
+file = glue::glue("htm_bus_routes_{str}.svg")
 
 graph %>% writeLines(file)
 
