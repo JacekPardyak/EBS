@@ -1,0 +1,71 @@
+---
+title: "EBS_routes"
+format: 
+  pdf:
+    geometry: landscape
+---
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| results: asis
+
+library(sf)
+library(dplyr)
+library(leaflet)
+library(htmlwidgets)
+library(webshot2)
+
+routes <- read.csv("EBS_routes.csv")
+lines <- c(33, 51, 60:64, 69, 455)
+
+for (ln in lines) {
+  df <- routes %>%
+    filter(line == ln)
+  
+  # Unikalne przystanki bez pustych nazw
+  stops_title <- df %>%
+    filter(!is.na(name), name != "") %>%
+    distinct(name) %>%
+    pull(name) %>%
+    paste(collapse = " - ")
+  
+  routes_sf <- df %>%
+    arrange(line, order) %>%
+    st_as_sf(coords = c("lon", "lat"), crs = 4326) %>%
+    group_by(line) %>%
+    summarise(do_union = FALSE) %>%
+    st_cast("LINESTRING")
+  
+  # Tylko przystanki mające nazwę (żeby nie rysować kropek dla punktów pośrednich trasy)
+  stops_sf <- df %>%
+    st_as_sf(coords = c("lon", "lat"), crs = 4326)
+  
+  p <- leaflet() %>%
+    addProviderTiles(providers$OpenStreetMap) %>%
+    addPolylines(
+      data = routes_sf,
+      color = "black",
+      weight = 2,
+      opacity = 0.9
+    ) %>%
+    addCircleMarkers(
+      data = stops_sf,
+      color = "black",
+      radius = 1,
+      fillOpacity = 0.9,
+      label = ~name
+    )
+  
+  html_file <- paste0("map_temp_", ln, ".html")
+  img_file  <- paste0("map_", ln, ".png")
+  
+  saveWidget(p, html_file, selfcontained = TRUE)
+  webshot(html_file, file = img_file, vwidth = 1200, vheight = 800, delay = 1.5)
+  
+  # Wypisanie nagłówka i obrazka w czystym Markdownie (wymaga results: asis)
+  cat(sprintf("\n\n# Lijn %s: %s\n\n", ln, stops_title))
+  cat(sprintf("![](%s){width=100%%}\n\n", img_file))
+}
+```
