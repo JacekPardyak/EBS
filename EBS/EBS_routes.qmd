@@ -1,9 +1,23 @@
 ---
-title: "EBS_routes"
-format: 
+title: "EBS-routes op de kaart"
+subtitle: "Haaglanden"
+date: today
+date-format: "D MMMM YYYY"
+
+format:
   pdf:
     geometry: landscape
+    toc: true
+    toc-title: "Inhoudsopgave"
+    titlepage: true
+    include-in-header:
+      text: |
+        \usepackage{graphicx}
 ---
+
+\begin{center}
+\includegraphics[width=3cm]{logo.jpg}
+\end{center}
 
 ```{r}
 #| echo: false
@@ -18,8 +32,8 @@ library(htmlwidgets)
 library(webshot2)
 
 routes <- read.csv("EBS_routes.csv")
-lines <- c(33, 51, 60:64, 69, 455)
-
+lines <- c(31, 33, 37, 51, 60:64, 69, 455)
+lines <- routes %>% select(line) %>% distinct() %>% pull()
 for (ln in lines) {
   df <- routes %>%
     filter(line == ln)
@@ -42,21 +56,23 @@ for (ln in lines) {
   stops_sf <- df %>%
     st_as_sf(coords = c("lon", "lat"), crs = 4326)
   
-  p <- leaflet() %>%
-    addProviderTiles(providers$OpenStreetMap) %>%
-    addPolylines(
-      data = routes_sf,
-      color = "black",
-      weight = 2,
-      opacity = 0.9
-    ) %>%
-    addCircleMarkers(
-      data = stops_sf,
-      color = "black",
-      radius = 1,
-      fillOpacity = 0.9,
-      label = ~name
-    )
+p <- leaflet() %>%
+  addProviderTiles(providers$OpenStreetMap) %>%
+  addPolylines(
+    data = routes_sf,
+    color = "#24527A",
+    weight = 3,
+    opacity = 0.9
+  ) %>%
+  addCircleMarkers(
+    data = stops_sf,
+    color = "#008C95",
+    radius = 3,
+    fillColor = "#00B8A9",
+    fillOpacity = 0.9,
+    weight = 1,
+    label = ~name
+  )
   
   html_file <- paste0("map_temp_", ln, ".html")
   img_file  <- paste0("map_", ln, ".png")
@@ -69,3 +85,77 @@ for (ln in lines) {
   cat(sprintf("![](%s){width=100%%}\n\n", img_file))
 }
 ```
+
+# Perrons
+
+```{r}
+stations <- tribble(~lijn, ~station, ~peron, ~richting,
+                    "45", "Den Haag Centraal", "P" , "ldncs",
+                    "44", "Den Haag Centraal", "Q" , "",
+                    "43", "Den Haag Centraal", "Q" , "",
+                    "30", "Zoetermeer Centrum West", "D" , "ztmcw",
+                    "30", "Zoetermeer Centrum West", "D" , "ndwbus",
+                    "70", "Zoetermeer Centrum West", "H/G" , "",
+                    "71", "Zoetermeer Centrum West", "J" , "",
+                    "455", "Zoetermeer Centrum West", "B" , "gvzbru",
+                    "34", "Naaldwijk", "J" , "",
+                    "456", "Naaldwijk", "H" , "dhgley",
+                    "456", "Naaldwijk", "H" , "sdmnsc",
+                    "455", "Naaldwijk", "F" , "ztmcw",
+                    "455", "Naaldwijk", "F" , "gvzbru",
+                    "30", "Naaldwijk", "D" , "ztmcw",
+                    "30", "Naaldwijk", "D" , "ndwbus",
+                    "60", "Station Delft", "I", "",
+                    "62", "Station Delft", "I", "",
+                    "63", "Station Delft", "I", "",
+                    "61", "Station Delft", "H", "rwkns",
+                    "64", "Station Delft", "H", "",
+                    "53", "Station Delft", "H", "rwkns",
+                    "33", "Station Delft", "G", "mssnsc",
+                    "33", "Station Delft", "G", "dftcs",
+                    "37", "Station Delft", "G", "",
+                    "455", "Station Delft", "F", "ztmcw",
+                    "455", "Station Delft", "G", "gvzbru",
+                    "69", "Station Delft", "F", "",
+                    "33", "Maasland Viaduct", "C", "mssnsc",
+                    "33", "Maasland Viaduct", "E", "dftcs",
+                    "456", "Maasland Viaduct", "A", "dhgley",
+                    "456", "Maasland Viaduct", "D", "sdmnsc",
+                    "37", "Den Haag Leyenburg", "J", "",
+                    "31", "Den Haag Leyenburg", "F", "",
+                    "456", "Den Haag Leyenburg", "F", "sdmnsc",
+                    "43", "Leiden Centraal", "D", "",
+                    "45", "Leiden Centraal", "B", "dhgcs",
+
+                    "45", "Station Voorburg", "F", "dhgcs",
+                    "46", "Station Voorburg", "F", "dhgcs",
+                    "45", "Station Voorburg", "F", "ldncs",
+                    "46", "Station Voorburg", "F", "wsndui",
+                    "61", "Rijswijk", "D", "dftcs",
+                    "53", "Rijswijk", "D", "dftcs",
+                    "30", "Rijswijk", "D", "ztmcw",
+                    "30", "Rijswijk", "A", "ndwbus",
+                    "51", "Rijswijk", "A", "dhggro",
+) %>% arrange(station)
+
+stations_wide <- stations %>%
+  tidyr::pivot_wider(
+    names_from = station,
+    values_from = peron,
+    values_fill = ""
+  ) %>% arrange(lijn)
+
+stations_wide %>%
+  knitr::kable(
+    caption = "Overzicht van perrons per lijn",
+    align = "c"
+  )
+```
+
+
+# to do
+
+- Inbound- en outboundroutes op aparte kaarten ?
+- Lijn 33 op één kaart, hoewel er een tijdelijke onderbreking is.
+
+
