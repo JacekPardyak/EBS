@@ -1,0 +1,141 @@
+---
+title: "perrons"
+format:
+  pdf:
+    geometry: landscape
+---
+
+# Perronindeling per lijn en busstation
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(dplyr)
+
+stations <- tribble(~lijn, ~station, ~peron, ~richting,
+                    "45", "dhgcs", "P" , "ldncs",
+                    "44", "dhgcs", "Q" , "",
+                    "43", "dhgcs", "Q" , "",
+                    "30", "ztmcw", "D" , "ztmcw",
+                    "30", "ztmcw", "D" , "ndwbus",
+                    "70", "ztmcw", "H/G" , "",
+                    "71", "ztmcw", "J" , "",
+                    "455","ztmcw", "B" , "gvzbru",
+                    "34", "ndwbus", "J" , "",
+                    "456","ndwbus", "H" , "dhgley",
+                    "456","ndwbus", "H" , "sdmnsc",
+                    "455","ndwbus", "F" , "ztmcw",
+                    "455","ndwbus", "F" , "gvzbru",
+                    "30", "ndwbus", "D" , "ztmcw",
+                    "30", "ndwbus", "D" , "ndwbus",
+                    "60", "dftcs", "I", "",
+                    "62", "dftcs", "I", "",
+                    "63", "dftcs", "I", "",
+                    "61", "dftcs", "H", "rwkns",
+                    "64", "dftcs", "H", "",
+                    "53", "dftcs", "H", "rwkns",
+                    "33", "dftcs", "G", "mssnsc",
+                    "33", "dftcs", "G", "dftcs",
+                    "37", "dftcs", "G", "",
+                    "455","dftcs", "F", "ztmcw",
+                    "455","dftcs", "G", "gvzbru",
+                    "69", "dftcs", "F", "",
+                    "33", "mldvia", "C", "mssnsc",
+                    "33", "mldvia", "E", "dftcs",
+                    "456","mldvia", "A", "dhgley",
+                    "456","mldvia", "D", "sdmnsc",
+                    "37", "dhgley", "J", "",
+                    "31", "dhgley", "F", "",
+                    "456","dhgley", "F", "sdmnsc",
+                    "43", "ldncs", "D", "",
+                    "45", "ldncs", "B", "dhgcs",
+                    "45", "VB-ST", "F", "dhgcs",
+                    "46", "VB-ST", "F", "dhgcs",
+                    "45", "VB-ST", "F", "ldncs",
+                    "46", "VB-ST", "F", "wsndui",
+                    "61", "rwkns", "D", "dftcs",
+                    "53", "rwkns", "D", "dftcs",
+                    "30", "rwkns", "D", "ztmcw",
+                    "30", "rwkns", "A", "ndwbus",
+                    "51", "rwkns", "A", "dhggro",
+) %>% arrange(station)
+
+stations_wide <- stations %>%
+  tidyr::pivot_wider(
+    names_from = station,
+    values_from = peron,
+    values_fill = "-----"
+  ) %>% mutate(lijn = as.numeric(lijn)) %>% arrange(lijn)
+
+stations_wide %>%
+  knitr::kable(
+    align = "c",
+    booktabs = TRUE
+  ) 
+
+
+
+```
+
+"VB-ST"  betekent "Voorburg, Station"
+
+# Afkortingen van de lijnbestemmingen
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+stations <- tribble(~Afkorting, ~Lijnbestemming,
+"dfgove", "Delfgauw, Overslagweg",
+"dftabt", "Delft, Abtswoudsepark",
+"dftcam", "Delft, Camping",
+"dftgar", "Delft, Garage",
+"dftcs" , "Delft, Station Delft",
+"dftbuf", "Delft, Station Delft (Buffer)",
+"dfttec", "Delft, Technopolis",
+"dhgbro", "Den Haag, Broeksloot",
+"dhgcs" , "Den Haag, Den Haag Centraal",
+"dhgcsb", "Den Haag, Den Haag Centraal (Buffer)",
+"dhgdyn", "Den Haag, Dynamostraat",
+"dhggar", "Den Haag, Garage",
+"dhggro", "Den Haag, Grote Markt",
+"dhgley", "Den Haag, Leyenburg",
+"dhgleb", "Den Haag, Leyenburg (Buffer)",
+"hvhns" , "Hoek van Holland, Station Haven",
+"hslbvh", "Honselersdijk, Veilingterr. FloraHolland",
+"ldncs" , "Leiden, Leiden Centraal",
+"mldvia", "Maasland, Viaduct",
+"mssnsc", "Maassluis, Station Maassluis Centrum",
+"msssmw", "Maassluis, Station Maassluis West",
+"msremm", "Monster, Emmaplein",
+"ndwbus", "Naaldwijk, Busstation",
+"ndprr" , "Nootdorp, Station Nootdorp",
+"rwkns" , "Rijswijk, Station Rijswijk",
+"rtdsli", "Rotterdam, Slinge",
+"sdmbuf", "Schiedam, Station Centrum (Buffer)",
+"sdmnsc", "Schiedam, Station Schiedam Centrum",
+"spispg", "Spijkenisse, Meubelboulevard",
+"gvzbru", "'s-Gravenzande, De Brug",
+"gvzzvp", "'s-Gravenzande, Zandeveltplein",
+"vstns" , "Voorschoten, Station",
+"wsndui", "Wassenaar, Duinrell",
+"wsnrzp", "Wassenaar, Rozenplein",
+"wsnshp", "Wassenaar, Stadhoudersplein",
+"wsnstb", "Wassenaar, Starrenburglaan",
+"wsnold", "Wassenaar, van Oldenbarneveltweg",
+"ztmbmp", "Zoetermeer, Brinkmanplan",
+"ztmcw" , "Zoetermeer, Centrum West",
+"ztmcwb", "Zoetermeer, Centrum West (Buffer)",
+"ztmgar", "Zoetermeer, Garage",
+"ztmsll", "Zoetermeer, Station L'land Noordzijde",
+"ztmslz", "Zoetermeer, Station L'land Zuidzijde")
+
+stations %>%
+  knitr::kable(
+    align = "c",
+    booktabs = TRUE
+  ) 
+```
