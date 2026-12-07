@@ -32,10 +32,16 @@ library(htmlwidgets)
 library(webshot2)
 
 routes <- read.csv("EBS_routes.csv")
-lines <- c(31, 33, 37, 51, 60:64, 69, 455)
+routes_extra <- read.csv("EBS_routes_extra.csv")
+
+# lines <- c(31, 33, 37, 51, 60:64, 69, 455)
 lines <- routes %>% select(line) %>% distinct() %>% pull()
+# lines <- c(31)
+
 for (ln in lines) {
   df <- routes %>%
+    filter(line == ln)
+  df_extra <- routes_extra %>%
     filter(line == ln)
   
   # Unikalne przystanki bez pustych nazw
@@ -52,8 +58,18 @@ for (ln in lines) {
     summarise(do_union = FALSE) %>%
     st_cast("LINESTRING")
   
-  # Tylko przystanki mające nazwę (żeby nie rysować kropek dla punktów pośrednich trasy)
+  routes_sf_extra <- df_extra %>%
+    arrange(line, order) %>%
+    st_as_sf(coords = c("lon", "lat"), crs = 4326) %>%
+    group_by(line) %>%
+    summarise(do_union = FALSE) %>%
+    st_cast("LINESTRING")
+  
+  # Przystanki
   stops_sf <- df %>%
+    st_as_sf(coords = c("lon", "lat"), crs = 4326)
+  
+  stops_sf_extra <- df_extra %>%
     st_as_sf(coords = c("lon", "lat"), crs = 4326)
   
 p <- leaflet() %>%
@@ -73,6 +89,28 @@ p <- leaflet() %>%
     weight = 1,
     label = ~name
   )
+  
+
+if(nrow(df_extra) > 0) {
+  p <- p %>%
+  addPolylines(
+    data = routes_sf_extra,
+    color = "#24527A",
+    weight = 3,
+    opacity = 0.9,
+    dashArray = "10, 10"
+  ) %>%
+  addCircleMarkers(
+    data = stops_sf_extra,
+    color = "#008C95",
+    radius = 3,
+    fillColor = "#00B8A9",
+    fillOpacity = 0.9,
+    weight = 1,
+    label = ~name
+  )
+  
+}
   
   html_file <- paste0("map_temp_", ln, ".html")
   img_file  <- paste0("map_", ln, ".png")
