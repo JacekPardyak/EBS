@@ -131,60 +131,62 @@ if(nrow(df_extra) > 0) {
 #| message: false
 #| warning: false
 
+library(dplyr)
+
 stations <- tribble(~lijn, ~station, ~peron, ~richting,
-                    "45", "dhgcs", "P" , "ldncs",
-                    "44", "dhgcs", "Q" , "",
-                    "43", "dhgcs", "Q" , "",
-                    "30", "ztmcw", "D" , "ztmcw",
                     "30", "ztmcw", "D" , "ndwbus",
-                    "70", "ztmcw", "H/G" , "",
-                    "71", "ztmcw", "J" , "",
-                    "455","ztmcw", "B" , "gvzbru",
-                    "34", "ndwbus", "J" , "",
-                    "456","ndwbus", "H" , "dhgley",
-                    "456","ndwbus", "H" , "sdmnsc",
-                    "455","ndwbus", "F" , "ztmcw",
-                    "455","ndwbus", "F" , "gvzbru",
-                    "30", "ndwbus", "D" , "ztmcw",
-                    "30", "ndwbus", "D" , "ndwbus",
-                    "60", "dftcs", "I", "",
-                    "62", "dftcs", "I", "",
-                    "63", "dftcs", "I", "",
-                    "61", "dftcs", "H", "rwkns",
-                    "64", "dftcs", "H", "",
-                    "53", "dftcs", "H", "rwkns",
-                    "33", "dftcs", "G", "mssnsc",
-                    "33", "dftcs", "G", "dftcs",
-                    "37", "dftcs", "G", "",
-                    "455","dftcs", "F", "ztmcw",
-                    "455","dftcs", "G", "gvzbru",
-                    "69", "dftcs", "F", "",
-                    "33", "mldvia", "C", "mssnsc",
-                    "33", "mldvia", "E", "dftcs",
-                    "456","mldvia", "A", "dhgley",
-                    "456","mldvia", "D", "sdmnsc",
-                    "37", "dhgley", "J", "",
-                    "31", "dhgley", "F", "",
-                    "456","dhgley", "F", "sdmnsc",
-                    "43", "ldncs", "D", "",
-                    "45", "ldncs", "B", "dhgcs",
-                    "45", "VB-ST", "F", "dhgcs",
-                    "46", "VB-ST", "F", "dhgcs",
-                    "45", "VB-ST", "F", "ldncs",
-                    "46", "VB-ST", "F", "wsndui",
-                    "61", "rwkns", "D", "dftcs",
-                    "53", "rwkns", "D", "dftcs",
                     "30", "rwkns", "D", "ztmcw",
                     "30", "rwkns", "A", "ndwbus",
-                    "51", "rwkns", "A", "dhggro",
+                    "30", "ndwbus", "D" , "ztmcw",
+                    "31", "dhgley", "F", "<--->",
+                    "33", "dftcs", "G", "mssnsc",
+                    "33", "dftcs", "G", "dftcs",
+                    "33", "mldvia", "C", "mssnsc",
+                    "33", "mldvia", "E", "dftcs",
+                    "34", "ndwbus", "J" , "msremm",
+                    "34", "ndwbus", "C" , "mssnsc",
+                    "37", "dftcs", "G", "<--->",
+                    "37", "dhgley", "J", "<--->",
+                    "43", "dhgcs", "Q" , "<--->",
+                    "43", "ldncs", "D", "<--->",
+                    "44", "dhgcs", "Q" , "<--->",
+                    "45", "dhgcs", "P" , "ldncs",
+                    "45", "ldncs", "B", "dhgcs",
+                    "45", "vb-st", "F", "dhgcs",
+                    "45", "vb-st", "D", "ldncs",
+                    "46", "vb-st", "F", "dhgcs",
+                    "46", "vb-st", "D", "wsndui",
+                    "46", "dhgcs", "P" , "wsndui",
+                    "51", "rwkns", "A", "<--->",
+                    "53", "dftcs", "H", "<--->",
+                    "53", "rwkns", "D", "<--->",
+                    "60", "dftcs", "I", "<--->",
+                    "61", "dftcs", "H", "<--->",
+                    "61", "rwkns", "D", "<--->",
+                    "62", "dftcs", "I", "<--->",
+                    "63", "dftcs", "I", "<--->",
+                    "64", "dftcs", "H", "<--->",
+                    "69", "dftcs", "F", "<--->",
+                    "70", "ztmcw", "H/G" , "<--->",
+                    "71", "ztmcw", "J" , "<--->",
+                    "455","ztmcw", "B" , "gvzbru",
+                    "455","ndwbus", "E" , "ztmcw",
+                    "455","ndwbus", "F" , "gvzbru",
+                    "455","dftcs", "F", "ztmcw",
+                    "455","dftcs", "G", "gvzbru",
+                    "456","ndwbus", "H" , "dhgley",
+                    "456","ndwbus", "G" , "sdmnsc",
+                    "456","mldvia", "A", "dhgley",
+                    "456","mldvia", "D", "sdmnsc",
+                    "456","dhgley", "F", "sdmnsc",
 ) %>% arrange(station)
 
 stations_wide <- stations %>%
   tidyr::pivot_wider(
     names_from = station,
     values_from = peron,
-    values_fill = "-----"
-  ) %>% mutate(lijn = as.numeric(lijn)) %>% arrange(lijn)
+    values_fill = "------"
+  ) %>% mutate(lijn = as.numeric(lijn)) %>% arrange(lijn, richting)
 
 stations_wide %>%
   knitr::kable(
@@ -196,16 +198,13 @@ stations_wide %>%
 
 ```
 
-"VB-ST"  betekent "Voorburg, Station"
-
-# Afkortingen van de lijnbestemmingen
 
 ```{r}
 #| echo: false
 #| message: false
 #| warning: false
 
-stations <- tribble(~Afkorting, ~Lijnbestemming,
+short <- tribble(~Afkorting, ~'Volledige naam',
 "dfgove", "Delfgauw, Overslagweg",
 "dftabt", "Delft, Abtswoudsepark",
 "dftcam", "Delft, Camping",
@@ -248,9 +247,18 @@ stations <- tribble(~Afkorting, ~Lijnbestemming,
 "ztmcwb", "Zoetermeer, Centrum West (Buffer)",
 "ztmgar", "Zoetermeer, Garage",
 "ztmsll", "Zoetermeer, Station L'land Noordzijde",
-"ztmslz", "Zoetermeer, Station L'land Zuidzijde")
+"ztmslz", "Zoetermeer, Station L'land Zuidzijde",
+"vb-st" , "Voorburg, Station",
+"<--->" , "In beide richtingen")
 
-stations %>%
+
+short <- stations %>%
+  select(richting) %>%
+  bind_rows(stations %>% select(richting = station)) %>% distinct() %>% 
+  left_join(short, by = c("richting" = "Afkorting")) %>%
+  rename("Afkorting" = "richting" ) %>% arrange(Afkorting)
+
+short %>%
   knitr::kable(
     align = "c",
     booktabs = TRUE
