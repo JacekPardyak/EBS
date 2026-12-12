@@ -117,7 +117,9 @@ if(nrow(df_extra) > 0) {
   
   saveWidget(p, html_file, selfcontained = TRUE)
   webshot(html_file, file = img_file, vwidth = 1200, vheight = 800, delay = 1.5)
-  
+  if (file.exists(html_file)) {
+    file.remove(html_file)
+}
   # Wypisanie nagłówka i obrazka w czystym Markdownie (wymaga results: asis)
   cat(sprintf("\n\n# Lijn %s: %s\n\n", ln, stops_title))
   cat(sprintf("![](%s){width=100%%}\n\n", img_file))
