@@ -19,6 +19,211 @@ format:
 \includegraphics[width=3cm]{logo.jpg}
 \end{center}
 
+# Verbindingsnetwerk
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| results: asis
+
+
+library(dplyr)
+library(tidygraph)
+library(ggraph)
+library(ggplot2)
+library(grid)
+
+set.seed(10)
+
+edges <- tribble(
+  ~line, ~from, ~to,
+  30, "ztmcw", "dhg-y",
+  30, "dhg-y", "rwkns",
+  30, "rwkns", "dhg-o",
+  30, "dhg-o", "ndwbus",
+  31, "dhgley", "hvhns",
+  33, "dftcs", "mldvia",
+  33, "mldvia", "mssnsc",
+  34, "mssnsc", "ndwbus",
+  34, "ndwbus", "msremm",
+  37, "dftcs", "dhg-o",
+  37, "dhg-o", "dhgley",
+  43, "wsnold", "dhgcs",
+  43, "ldncs", "wsnold",
+  44, "wsnold", "dhgcs", 
+  44, "wsndui", "wsnold",
+  45, "vb-st", "dhgcs",
+  45, "vb-st", "ldncs",
+  46, "vb-st", "dhgcs", 
+  46, "vb-st", "wsnold",
+  46, "wsndui", "wsnold", 
+  51, "rwkns", "dhggro",
+  60, "ndprr", "dhg-y",
+  60, "dhg-y", "dftcs",
+  61, "rwkns", "dftcs",
+  62, "dfgove", "dftcs",
+  63, "dftcam", "dftcs",
+  64, "dftabt", "dftcs",
+  69, "dfttec", "dftcs",
+  70, "ztmcw", "ztm-n",
+  71, "ztmcw", "ztmslz",
+  
+  455, "ztmcw", "dftcs",
+  455, "dftcs", "ndwbus",
+  455, "gvzbru", "ndwbus",
+  456, "dhgley", "ndwbus",
+  456, "mldvia", "ndwbus",
+  456, "mldvia", "sdmnsc"
+) %>%
+  group_by(from, to) %>%
+  summarise(
+    line = paste(sort(unique(line)), collapse = ", "),
+    .groups = "drop"
+  )
+
+graph <- tbl_graph(
+  edges = edges,
+  directed = FALSE
+)
+
+p <- graph %>%
+  ggraph(layout = "fr", niter = 2000) +
+  
+  # Połączenia i ich kierunek
+  geom_edge_fan(
+    aes(label = line),
+    strength = 0.7,
+    angle_calc = "along",
+    label_dodge = unit(3, "mm"),
+    label_colour = "grey20",
+    label_size = 3.5,
+    colour = "grey65",
+    alpha = 0.75,
+    linewidth = 0.65,
+    arrow = arrow(
+      length = unit(2.5, "mm"),
+      type = "closed"
+    )
+  ) +
+  
+  # Węzły
+  geom_node_point(
+    size = 5,
+    shape = 21,
+    fill = "#DCE6F1",
+    colour = "#34495E",
+    stroke = 1.1
+  ) +
+  
+  # Etykiety węzłów
+  geom_node_text(
+    aes(label = name),
+    repel = TRUE,
+    size = 4,
+    fontface = "bold",
+    colour = "#243447",
+    box.padding = 0.7,
+    point.padding = 0.5,
+    max.overlaps = Inf,
+    segment.colour = "grey75",
+    segment.size = 0.35
+  ) +
+  
+  theme_graph(base_family = "sans") +
+  
+  theme(
+    plot.background = element_rect(
+      fill = "white",
+      colour = NA
+    )
+  )
+
+img_file <- "verbindingsnetwerk.png"
+
+ggsave(
+  img_file,
+  plot = p,
+  width = 16,
+  height = 11,
+  dpi = 300,
+  bg = "white"
+)
+cat(sprintf("![](%s){width=100%%}\n\n", img_file))
+```
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+short <- tribble(~Afkorting, ~'Volledige naam',
+"dfgove", "Delfgauw, Overslagweg",
+"dftabt", "Delft, Abtswoudsepark",
+"dftcam", "Delft, Camping",
+"dftgar", "Delft, Garage",
+"dftcs" , "Delft, Station Delft",
+"dftbuf", "Delft, Station Delft (Buffer)",
+"dfttec", "Delft, Technopolis",
+"dhgbro", "Den Haag, Broeksloot",
+"dhgcs" , "Den Haag, Den Haag Centraal",
+"dhgcsb", "Den Haag, Den Haag Centraal (Buffer)",
+"dhgdyn", "Den Haag, Dynamostraat",
+"dhggar", "Den Haag, Garage",
+"dhggro", "Den Haag, Grote Markt",
+"dhgley", "Den Haag, Leyenburg",
+"dhgleb", "Den Haag, Leyenburg (Buffer)",
+"hvhns" , "Hoek van Holland, Station Haven",
+"hslbvh", "Honselersdijk, Veilingterr. FloraHolland",
+"ldncs" , "Leiden, Leiden Centraal",
+"mldvia", "Maasland, Viaduct",
+"mssnsc", "Maassluis, Station Maassluis Centrum",
+"msssmw", "Maassluis, Station Maassluis West",
+"msremm", "Monster, Emmaplein",
+"ndwbus", "Naaldwijk, Busstation",
+"ndprr" , "Nootdorp, Station Nootdorp",
+"rwkns" , "Rijswijk, Station Rijswijk",
+"rtdsli", "Rotterdam, Slinge",
+"sdmbuf", "Schiedam, Station Centrum (Buffer)",
+"sdmnsc", "Schiedam, Station Schiedam Centrum",
+"spispg", "Spijkenisse, Meubelboulevard",
+"gvzbru", "'s-Gravenzande, De Brug",
+"gvzzvp", "'s-Gravenzande, Zandeveltplein",
+"vstns" , "Voorschoten, Station",
+"wsndui", "Wassenaar, Duinrell",
+"wsnrzp", "Wassenaar, Rozenplein",
+"wsnshp", "Wassenaar, Stadhoudersplein",
+"wsnstb", "Wassenaar, Starrenburglaan",
+"wsnold", "Wassenaar, van Oldenbarneveltweg",
+"ztmbmp", "Zoetermeer, Brinkmanplan",
+"ztmcw" , "Zoetermeer, Centrum West",
+"ztmcwb", "Zoetermeer, Centrum West (Buffer)",
+"ztmgar", "Zoetermeer, Garage",
+"ztmsll", "Zoetermeer, Station L'land Noordzijde",
+"ztmslz", "Zoetermeer, Station L'land Zuidzijde",
+"vb-st" , "Voorburg, Station",
+"dhg-o" , "Den Haag, Oosteinde", 
+"dhg-y" , "Den Haag, Ypenburgse Stationsweg", 
+"ztm-n" , "Zoetermeer, Noordhove",
+"<--->" , "In beide richtingen")
+
+edges <- edges %>%
+  select(from) %>%
+  bind_rows(edges %>% select(from = to)) %>% distinct() %>% 
+  left_join(short, by = c("from" = "Afkorting")) %>%
+  rename("Afkorting" = "from" ) %>% arrange(Afkorting)
+
+edges %>%
+  knitr::kable(
+    align = "c",
+    booktabs = TRUE
+  ) 
+```
+
+
+
 ```{r}
 #| echo: false
 #| message: false
@@ -206,61 +411,15 @@ stations_wide %>%
 #| message: false
 #| warning: false
 
-short <- tribble(~Afkorting, ~'Volledige naam',
-"dfgove", "Delfgauw, Overslagweg",
-"dftabt", "Delft, Abtswoudsepark",
-"dftcam", "Delft, Camping",
-"dftgar", "Delft, Garage",
-"dftcs" , "Delft, Station Delft",
-"dftbuf", "Delft, Station Delft (Buffer)",
-"dfttec", "Delft, Technopolis",
-"dhgbro", "Den Haag, Broeksloot",
-"dhgcs" , "Den Haag, Den Haag Centraal",
-"dhgcsb", "Den Haag, Den Haag Centraal (Buffer)",
-"dhgdyn", "Den Haag, Dynamostraat",
-"dhggar", "Den Haag, Garage",
-"dhggro", "Den Haag, Grote Markt",
-"dhgley", "Den Haag, Leyenburg",
-"dhgleb", "Den Haag, Leyenburg (Buffer)",
-"hvhns" , "Hoek van Holland, Station Haven",
-"hslbvh", "Honselersdijk, Veilingterr. FloraHolland",
-"ldncs" , "Leiden, Leiden Centraal",
-"mldvia", "Maasland, Viaduct",
-"mssnsc", "Maassluis, Station Maassluis Centrum",
-"msssmw", "Maassluis, Station Maassluis West",
-"msremm", "Monster, Emmaplein",
-"ndwbus", "Naaldwijk, Busstation",
-"ndprr" , "Nootdorp, Station Nootdorp",
-"rwkns" , "Rijswijk, Station Rijswijk",
-"rtdsli", "Rotterdam, Slinge",
-"sdmbuf", "Schiedam, Station Centrum (Buffer)",
-"sdmnsc", "Schiedam, Station Schiedam Centrum",
-"spispg", "Spijkenisse, Meubelboulevard",
-"gvzbru", "'s-Gravenzande, De Brug",
-"gvzzvp", "'s-Gravenzande, Zandeveltplein",
-"vstns" , "Voorschoten, Station",
-"wsndui", "Wassenaar, Duinrell",
-"wsnrzp", "Wassenaar, Rozenplein",
-"wsnshp", "Wassenaar, Stadhoudersplein",
-"wsnstb", "Wassenaar, Starrenburglaan",
-"wsnold", "Wassenaar, van Oldenbarneveltweg",
-"ztmbmp", "Zoetermeer, Brinkmanplan",
-"ztmcw" , "Zoetermeer, Centrum West",
-"ztmcwb", "Zoetermeer, Centrum West (Buffer)",
-"ztmgar", "Zoetermeer, Garage",
-"ztmsll", "Zoetermeer, Station L'land Noordzijde",
-"ztmslz", "Zoetermeer, Station L'land Zuidzijde",
-"vb-st" , "Voorburg, Station",
-"<--->" , "In beide richtingen")
 
 
-short <- stations %>%
+stations <- stations %>%
   select(richting) %>%
   bind_rows(stations %>% select(richting = station)) %>% distinct() %>% 
   left_join(short, by = c("richting" = "Afkorting")) %>%
   rename("Afkorting" = "richting" ) %>% arrange(Afkorting)
 
-short %>%
+stations %>%
   knitr::kable(
     align = "c",
     booktabs = TRUE
@@ -268,9 +427,5 @@ short %>%
 ```
 
 
-# to do
-
-- Inbound- en outboundroutes op aparte kaarten ?
-- Lijn 33 op één kaart, hoewel er een tijdelijke onderbreking is.
 
 
