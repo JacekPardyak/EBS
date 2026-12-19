@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="303.99973"
+   height="303.99872"
+   version="1.1"
+   viewBox="0 0 303.99973 303.99872"
+   id="svg9"
+   sodipodi:docname="EBS.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview9"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.0792683"
+     inkscape:cx="345.60452"
+     inkscape:cy="88.485876"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g9" />
+  <defs
+     id="defs3">
+    <linearGradient
+       id="gradient-colors">
+      <stop
+         offset="0"
+         stop-color="#6fbd39"
+         id="stop1" />
+      <stop
+         offset=".5"
+         stop-color="#29c4c6"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#0cc5fe"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="gradient-symbol"
+       xlink:href="#gradient-colors"
+       x1="56.272999"
+       y1="293.32001"
+       x2="279.53"
+       y2="42.486"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       id="gradient-wordmark"
+       xlink:href="#gradient-colors"
+       x1="444.69"
+       y1="304.67001"
+       x2="701.31"
+       y2="16.330999"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#gradient-colors"
+       id="linearGradient9"
+       gradientUnits="userSpaceOnUse"
+       x1="56.272999"
+       y1="293.32001"
+       x2="279.53"
+       y2="42.486" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#gradient-colors"
+       id="linearGradient10"
+       gradientUnits="userSpaceOnUse"
+       x1="56.272999"
+       y1="293.32001"
+       x2="279.53"
+       y2="42.486" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#gradient-colors"
+       id="linearGradient11"
+       gradientUnits="userSpaceOnUse"
+       x1="56.272999"
+       y1="293.32001"
+       x2="279.53"
+       y2="42.486" />
+  </defs>
+  <g
+     id="g9"
+     transform="translate(-28,-10)">
+    <g
+       transform="matrix(0.9053,0,0,0.90527,28,10)"
+       fill="url(#gradient-symbol)"
+       id="g8"
+       style="fill:url(#gradient-symbol)">
+      <path
+         d="m 17.85,167.91 c 0,-82.75 67.31,-150.06 150.05,-150.06 82.74,0 150.06,67.32 150.06,150.06 0,82.74 -67.32,150.06 -150.06,150.06 -82.74,0 -150.05,-67.32 -150.05,-150.06 m -17.85,0 c 0,92.37 74.98,167.56 167.27,167.9 h 1.26 C 260.83,335.47 335.8,260.28 335.8,167.91 335.8,75.54 260.49,0 167.9,0 75.31,0 0,75.32 0,167.91"
+         id="path6"
+         style="fill:url(#linearGradient9)" />
+      <path
+         d="m 104.53,97.98 c -8.26,6.91 -9.36,19.22 -2.45,27.48 l 20.52,24.53 c 1.56,1.87 1.73,4.53 0.41,6.58 l -36.27,56.28 c -5.83,9.06 -3.23,21.13 5.83,26.96 3.27,2.11 6.93,3.11 10.55,3.11 6.41,0 12.69,-3.15 16.42,-8.94 l 46.27,-71.79 c 4.63,-7.18 4.04,-16.53 -1.43,-23.08 l -32.36,-38.68 c -3.86,-4.61 -9.39,-6.99 -14.97,-6.99 -4.41,0 -8.85,1.49 -12.5,4.54"
+         id="path7"
+         style="fill:url(#linearGradient10)" />
+      <path
+         d="m 216.28,102.55 -46.27,71.79 c -4.63,7.18 -4.05,16.53 1.44,23.08 l 32.36,38.68 c 3.86,4.61 9.39,6.99 14.97,6.99 4.41,0 8.86,-1.49 12.51,-4.55 8.26,-6.91 9.36,-19.21 2.44,-27.48 l -20.52,-24.53 c -1.56,-1.87 -1.73,-4.53 -0.41,-6.58 l 36.27,-56.28 c 5.84,-9.06 3.22,-21.13 -5.83,-26.96 -3.27,-2.11 -6.93,-3.11 -10.55,-3.11 -6.41,0 -12.69,3.15 -16.41,8.94"
+         id="path8"
+         style="fill:url(#linearGradient11)" />
+    </g>
+  </g>
+</svg>

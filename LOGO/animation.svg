@@ -1,0 +1,37 @@
+<svg viewBox="0 0 360 360" width="360" height="360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <linearGradient id="egged-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#87d8a3" />
+      <stop offset="50%" stop-color="#6ccf94" />
+      <stop offset="100%" stop-color="#4e9f87" />
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="6s" repeatCount="indefinite" />
+    </linearGradient>
+
+    
+    <linearGradient id="arrows-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7fd69e" />
+      <stop offset="100%" stop-color="#6bc98f" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(12, 12)">
+    
+    <g transform-origin="167.9 167.9">
+      <path d="m 17.85,167.91 c 0,-82.75 67.31,-150.06 150.05,-150.06 82.74,0 150.06,67.32 150.06,150.06 0,82.74 -67.32,150.06 -150.06,150.06 -82.74,0 -150.05,-67.32 -150.05,-150.06 m -17.85,0 c 0,92.37 74.98,167.56 167.27,167.9 h 1.26 C 260.83,335.47 335.8,260.28 335.8,167.91 335.8,75.54 260.49,0 167.9,0 75.31,0 0,75.32 0,167.91" fill="url(#egged-grad)">
+        <animateTransform attributeName="transform" type="scale" values="1; 0.96; 1" keyTimes="0; 0.5; 1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" calcMode="spline" dur="3.6s" repeatCount="indefinite" />
+      </path>
+    </g>
+
+    
+    <path d="m 104.53,97.98 c -8.26,6.91 -9.36,19.22 -2.45,27.48 l 20.52,24.53 c 1.56,1.87 1.73,4.53 0.41,6.58 l -36.27,56.28 c -5.83,9.06 -3.23,21.13 5.83,26.96 3.27,2.11 6.93,3.11 10.55,3.11 6.41,0 12.69,-3.15 16.42,-8.94 l 46.27,-71.79 c 4.63,-7.18 4.04,-16.53 -1.43,-23.08 l -32.36,-38.68 c -3.86,-4.61 -9.39,-6.99 -14.97,-6.99 -4.41,0 -8.85,1.49 -12.5,4.54" fill="url(#arrows-grad)">
+      
+      <animateTransform attributeName="transform" type="translate" values="0 0; 14 0; -6 0; 0 0" keyTimes="0; 0.45; 0.75; 1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" calcMode="spline" dur="3.6s" repeatCount="indefinite" />
+    </path>
+
+    
+    <path d="m 216.28,102.55 -46.27,71.79 c -4.63,7.18 -4.05,16.53 1.44,23.08 l 32.36,38.68 c 3.86,4.61 9.39,6.99 14.97,6.99 4.41,0 8.86,-1.49 12.51,-4.55 8.26,-6.91 9.36,-19.21 2.44,-27.48 l -20.52,-24.53 c -1.56,-1.87 -1.73,-4.53 -0.41,-6.58 l 36.27,-56.28 c 5.84,-9.06 3.22,-21.13 -5.83,-26.96 -3.27,-2.11 -6.93,-3.11 -10.55,-3.11 -6.41,0 -12.69,3.15 -16.41,8.94" fill="url(#arrows-grad)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; -14 0; 6 0; 0 0" keyTimes="0; 0.45; 0.75; 1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" calcMode="spline" dur="3.6s" repeatCount="indefinite" />
+    </path>
+  </g>
+</svg>
