@@ -233,7 +233,7 @@ stations <- tribble(~lijn, ~station, ~peron, ~richting,
                     "30", "rwkns", "D", "ztmcw",
                     "30", "rwkns", "A", "ndwbus",
                     "30", "ndwbus", "D" , "ztmcw",
-                    "31", "dhgley", "F", "<--->",
+                    "31", "dhgley", "F", "hvhns",
                     "33", "dftcs", "G", "mssnsc",
                     "33", "mldvia", "C", "mssnsc",
                     "33", "mldvia", "E", "dftcs",
@@ -329,8 +329,9 @@ library(htmlwidgets)
 library(webshot2)
 
 routes <- read.csv("EBS_routes.csv")
-routes_extra <- read.csv("EBS_routes_extra.csv")
-routes_super_extra <- read.csv("EBS_routes_super_extra.csv")
+routes <- routes %>% filter(level == 1) 
+routes_extra <- routes %>% filter(level == 2) 
+routes_super_extra <- routes %>% filter(level == 3) 
 
 # lines <- c(31, 33, 37, 51, 60:64, 69, 455)
 lines <- routes %>% select(line) %>% distinct() %>% pull()

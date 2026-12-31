@@ -3,9 +3,6 @@ library(dplyr)
 library(leaflet)
 library(viridisLite)
 
-selection <- as.character(c(46)) # , 46
-
-
 routes <- tribble(~line, ~order, ~name, ~lon, ~lat,
                   "30", 1, "Zoetermeer" , 4.48365033, 52.06100879,
                   "30", 2, "" , 4.48406339, 52.06204275,
@@ -44,9 +41,7 @@ routes <- tribble(~line, ~order, ~name, ~lon, ~lat,
                   "30", 35, "" , 4.21181381, 51.99114532,
                   "30", 36, "" , 4.21257555, 51.99180763,
                   "30", 37, "Naaldwijk" , 4.21142383, 51.99307235, 
-                  
-                  
-                  
+
                   "31", 1, "Den Haag Leyenburg", 4.26599979, 52.05696011,
                   "31", 2, "", 4.26443338, 52.05860272,
                   "31", 3, "", 4.25685883, 52.05404253,
@@ -498,14 +493,8 @@ routes <- tribble(~line, ~order, ~name, ~lon, ~lat,
                   "633", 23, "", 4.27428782, 51.93206287,
                   "633", 24, "", 4.27724361, 51.93353641,
                   "633", 25, "Maasland", 4.27313131, 51.93904397,
-                  ) 
-
-routes %>% write.csv("EBS/EBS_routes.csv", row.names = F)
-
-routes <- read.csv("EBS/EBS_routes.csv") %>%
-  rowwise() %>%
-  mutate(name = if_else(name == "", as.character(order), name)) %>%
-  ungroup()  %>% filter(line %in% selection)
+                  ) %>% mutate(line = as.numeric(line)) %>%
+  mutate(level = 1)
 
 # routes extra
 
@@ -550,29 +539,41 @@ routes_extra <- tribble(~line, ~order, ~name, ~lon, ~lat,
                         
                         "633", 1, "", 4.27145272, 51.92480028,
                         "633", 2, "", 4.26731944, 51.92532628,
-                   )
-                  
- 
-
-routes_extra %>% write.csv("EBS/EBS_routes_extra.csv", row.names = F)
-
-routes_extra <- read.csv("EBS/EBS_routes_extra.csv") %>%
-  rowwise() %>%
-  mutate(name = if_else(is.na(name), as.character(order), name)) %>%
-  ungroup()  %>% filter(line %in% selection)
+)  %>% mutate(line = as.numeric(line)) %>%
+  mutate(level = 2)
 
 # routes super extra
 
 routes_super_extra <- tribble(~line, ~order, ~name, ~lon, ~lat,
-                        "46", 1, "", 4.39424157, 52.08410150,
-                        "46", 2, "", 4.38595355, 52.07953897,
-)
+                              "46", 1, "", 4.39424157, 52.08410150,
+                              "46", 2, "", 4.38595355, 52.07953897,
+)  %>% mutate(line = as.numeric(line)) %>%
+  mutate(level = 3)
 
+routes <- routes %>% bind_rows(routes_extra) %>% bind_rows(routes_super_extra)
 
+routes %>% write.csv("EBS/EBS_routes.csv", row.names = F)
 
-routes_super_extra %>% write.csv("EBS/EBS_routes_super_extra.csv", row.names = F)
+# selection
 
-routes_super_extra <- read.csv("EBS/EBS_routes_super_extra.csv") %>%
+selection <- as.character(c(45, 30, 60, 63)) # , 46
+
+routes <- read.csv("./EBS/EBS_routes.csv")
+routes <- routes %>% filter(level == 1) 
+routes_extra <- routes %>% filter(level == 2) 
+routes_super_extra <- routes %>% filter(level == 3) 
+
+routes <- routes %>%
+  rowwise() %>%
+  mutate(name = if_else(name == "", as.character(order), name)) %>%
+  ungroup()  %>% filter(line %in% selection)
+
+routes_extra <- routes_extra %>%
+  rowwise() %>%
+  mutate(name = if_else(is.na(name), as.character(order), name)) %>%
+  ungroup()  %>% filter(line %in% selection)
+
+routes_super_extra <- routes_super_extra %>%
   rowwise() %>%
   mutate(name = if_else(is.na(name), as.character(order), name)) %>%
   ungroup()  %>% filter(line %in% selection)
